@@ -1,6 +1,7 @@
 using BabyBuddyHelper.Core.Interfaces.Baby;
 using BabyBuddyHelper.Core.Interfaces.TaskList;
 using BabyBuddyHelper.Core.Models.TaskList;
+using BabyBuddyHelper.UI.Services;
 using Syncfusion.Maui.DataSource.Extensions;
 using Syncfusion.Maui.Scheduler;
 using System.Collections.ObjectModel;
@@ -38,12 +39,23 @@ public partial class CalendarPage : ContentPage
         BindingContext = this;
     }
 
-    //A palette switch is made on another tab and raises no event, so the Calendar reads the palette again each time it appears
+    //The Syncfusion brushes are copied by value, so the Calendar reads the palette again when it appears (a switch made on another
+    //tab) and, while it is shown, when the palette changes (on Windows the switch sits on the tab row, beside the Calendar)
     protected override void OnAppearing()
     {
         base.OnAppearing();
+        PaletteService.Changed -= OnPaletteChanged;
+        PaletteService.Changed += OnPaletteChanged;
         CalendarRefresh();
     }
+
+    protected override void OnDisappearing()
+    {
+        base.OnDisappearing();
+        PaletteService.Changed -= OnPaletteChanged;
+    }
+
+    private void OnPaletteChanged(object? sender, EventArgs e) => CalendarRefresh();
 
     private void CalendarRefresh()
     {
@@ -90,9 +102,13 @@ public partial class CalendarPage : ContentPage
             Calendar.HeaderView.Background = new SolidColorBrush(headerFill);
         }
 
-        if (GetPaletteColor("PrimaryDark") is Color todayFill)
+        if (GetPaletteColor("PrimaryDark") is Color primaryDark)
         {
-            Calendar.TodayHighlightBrush = new SolidColorBrush(todayFill);
+            Calendar.TodayHighlightBrush = new SolidColorBrush(primaryDark);
+
+            //The selected cell's border is Syncfusion's purple by default
+            Calendar.CellSelectionView ??= new SchedulerCellSelectionView();
+            Calendar.CellSelectionView.Stroke = new SolidColorBrush(primaryDark);
         }
     }
 
@@ -100,7 +116,8 @@ public partial class CalendarPage : ContentPage
 
     private void OnCalendarForwardClicked(object? sender, EventArgs e) => Calendar.Forward();
 
-    private void OnCalendarTodayClicked(object? sender, EventArgs e) => Calendar.DisplayDate = DateTime.Today;
+    //The current time, not midnight: DisplayDate also sets the grid's scroll position
+    private void OnCalendarTodayClicked(object? sender, EventArgs e) => Calendar.DisplayDate = DateTime.Now;
 
     private async void OnCalendarBabyFilterClicked(object? sender, EventArgs e)
     {

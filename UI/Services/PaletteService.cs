@@ -22,6 +22,12 @@ namespace BabyBuddyHelper.UI.Services
         public static PaletteStyle Current { get; private set; } = PaletteStyle.Boy;
 
         /// <summary>
+        /// Raised after the user switches palette. Most pages follow by DynamicResource; this is for colours copied by value,
+        /// such as the Calendar's Syncfusion brushes, on a page that can be showing while the switch is used (the Windows tab row).
+        /// </summary>
+        public static event EventHandler? Changed;
+
+        /// <summary>
         /// Applies the palette saved on this device. Called once at startup, before any page exists.
         /// </summary>
         public static void ApplySaved()
@@ -41,6 +47,7 @@ namespace BabyBuddyHelper.UI.Services
             Swap(style);
             Preferences.Default.Set(PreferenceKey, style.ToString());
             ApplyStatusBar();
+            Changed?.Invoke(null, EventArgs.Empty);
         }
 
         /// <summary>

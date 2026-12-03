@@ -253,7 +253,7 @@ Calendar views should prioritize readability and schedule awareness without beco
 
 The baby filter sits on the title row, to the right of the left-aligned title, so the time grid keeps its height on a short phone. On Android one tap on an appointment opens its editor; double tap works everywhere and, on an empty slot, adds a care moment.
 
-The scheduler's own arrows and Today button are hidden (35x32 dp, under the 48 dp minimum); the header template holds our own Previous week, Today and Next week buttons, each at least 48x48 dp with a screen-reader name, in `PrimaryDark` on the `BabyBuddySurface` header with the date text in `BabyBuddyText`. The today circle is `PrimaryDark` with a white numeral; appointments are a `BabyBuddyAccent` block with a `BabyBuddyText` label. The page applies these colours each time it appears, so a palette switch made on another tab shows on return.
+The scheduler's own arrows and Today button are hidden (35x32 dp, under the 48 dp minimum); the header template holds our own Previous week, Today and Next week buttons, each at least 48x48 dp with a screen-reader name, in `PrimaryDark` on the `BabyBuddySurface` header with the date text in `BabyBuddyText`. The today circle and the selected cell's border are `PrimaryDark`, the circle with a white numeral; appointments are a `BabyBuddyAccent` block with a `BabyBuddyText` label. Today goes to the current week at the current time. The page applies these colours each time it appears and, while it is shown, on a palette switch (on Windows the switch sits on the tab row, beside the Calendar).
 
 ---
 
