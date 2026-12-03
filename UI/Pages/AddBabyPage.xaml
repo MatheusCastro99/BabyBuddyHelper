@@ -3,16 +3,15 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="BabyBuddyHelper.UI.Pages.AddBabyPage"
              Title="Baby Profile"
+             SafeAreaEdges="Container"
              BackgroundColor="{DynamicResource BabyBuddyBackground}">
 
     <ScrollView>
         <VerticalStackLayout Padding="20" Spacing="18">
-            <Border BackgroundColor="{DynamicResource BabyBuddySurface}" StrokeThickness="0" Padding="18">
-                <VerticalStackLayout Spacing="6">
-                    <Label x:Name="HeaderTitleLabel" Text="Add baby profile" Style="{StaticResource PageTitle}" HorizontalTextAlignment="Center" />
-                    <Label Text="Keep the details you need in one calm, caring place." Style="{StaticResource BodyText}" HorizontalTextAlignment="Center" />
-                </VerticalStackLayout>
-            </Border>
+            <VerticalStackLayout Spacing="4">
+                <Label x:Name="HeaderTitleLabel" Text="Add baby profile" Style="{StaticResource PageTitle}" HorizontalTextAlignment="Center" />
+                <Label Text="Keep the details you need in one calm, caring place." Style="{StaticResource CaptionText}" HorizontalTextAlignment="Center" />
+            </VerticalStackLayout>
 
             <Border BackgroundColor="{DynamicResource BabyBuddySurface}" StrokeThickness="0" Padding="18" StrokeShape="RoundRectangle 24">
                 <VerticalStackLayout Spacing="18">

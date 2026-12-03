@@ -3,17 +3,16 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="BabyBuddyHelper.UI.Pages.AddVaccineRecordPage"
              Title="Vaccine Record"
+             SafeAreaEdges="Container"
              BackgroundColor="{DynamicResource BabyBuddyBackground}">
 
     <ScrollView>
         <VerticalStackLayout Padding="20" Spacing="18">
-            <Border BackgroundColor="{DynamicResource BabyBuddySurface}" StrokeThickness="0" Padding="18">
-                <VerticalStackLayout Spacing="6">
-                    <!--Vaccine names can be long, so the title wraps instead of truncating-->
-                    <Label x:Name="VaccineNameLabel" Style="{StaticResource PageTitle}" HorizontalTextAlignment="Center" />
-                    <Label Text="Keep track of doses and dates." Style="{StaticResource BodyText}" HorizontalTextAlignment="Center" />
-                </VerticalStackLayout>
-            </Border>
+            <VerticalStackLayout Spacing="4">
+                <!--Vaccine names can be long, so the title wraps instead of truncating-->
+                <Label x:Name="VaccineNameLabel" Style="{StaticResource PageTitle}" HorizontalTextAlignment="Center" />
+                <Label Text="Keep track of doses and dates." Style="{StaticResource CaptionText}" HorizontalTextAlignment="Center" />
+            </VerticalStackLayout>
 
             <Border BackgroundColor="{DynamicResource BabyBuddySurface}" StrokeThickness="0" Padding="18" StrokeShape="RoundRectangle 24">
                 <VerticalStackLayout Spacing="18">
