@@ -310,6 +310,8 @@ Should answer:
 
 The add/edit flow should be direct, streamlined, and supportive.
 
+Each modal opens with a compact header: the title (`PageTitle`) and one encouraging caption (`CaptionText`) on the page background, with no card, scrolling away with the form. Modals keep clear of the system bars (`SafeAreaEdges`), so scrolled content stops below the status bar and above the navigation bar.
+
 Add task pins Cancel and Save under the scrolling form, so they are in view when it opens and above the keyboard (the page resizes for the keyboard on Android). A date field fills its whole border, so a tap on the field (outside its thin padding) opens the date dialog. Name and task text start with a capital letter on the keyboard.
 
 Favor:
