@@ -38,25 +38,69 @@ public partial class CalendarPage : ContentPage
         BindingContext = this;
     }
 
+    //A palette switch is made on another tab and raises no event, so the Calendar reads the palette again each time it appears
+    protected override void OnAppearing()
+    {
+        base.OnAppearing();
+        CalendarRefresh();
+    }
+
     private void CalendarRefresh()
     {
         RefreshSelectedBabyFilterLabel();
+        ApplyPaletteColors();
+
+        Color? appointmentFill = GetPaletteColor("BabyBuddyAccent");
+        Color? appointmentText = GetPaletteColor("BabyBuddyText");
 
         TaskList = _taskListService.GetAppointments(_selectedBabyFilterId).ToObservableCollection(); //Update TaskList with the latest appointments
 
         var schedulerAppointments = new ObservableCollection<SchedulerAppointment>(
             _taskListService.GetAppointments(_selectedBabyFilterId)   //Filter instances of tasks in _taskListService that are AppointmentModels
-            .Select(appt => new SchedulerAppointment                    //Then, for each appt filtered, creates a SchedulerAppointment counterpart
+            .Select(appt =>                                             //Then, for each appt filtered, creates a SchedulerAppointment counterpart
             {
-                Id = appt.Id,
-                Subject = appt.TaskName,
-                StartTime = appt.SchedulerStartTime,
-                EndTime = appt.SchedulerEndTime,
-                Location = appt.AppointmentLocation
+                var schedulerAppointment = new SchedulerAppointment
+                {
+                    Id = appt.Id,
+                    Subject = appt.TaskName,
+                    StartTime = appt.SchedulerStartTime,
+                    EndTime = appt.SchedulerEndTime,
+                    Location = appt.AppointmentLocation
+                };
+
+                //A missing palette key leaves Syncfusion's default colours
+                if (appointmentFill is not null) schedulerAppointment.Background = new SolidColorBrush(appointmentFill);
+                if (appointmentText is not null) schedulerAppointment.TextColor = appointmentText;
+
+                return schedulerAppointment;
             }));
 
         Calendar.AppointmentsSource = schedulerAppointments; //Actual Binding for sfScheduler
     }
+
+    private static Color? GetPaletteColor(string key) =>
+        Application.Current?.Resources.TryGetValue(key, out object? value) == true ? value as Color : null;
+
+    //Syncfusion's setting objects may not follow a palette swap by DynamicResource, so the header and today brushes are set here.
+    //A missing key leaves Syncfusion's default.
+    private void ApplyPaletteColors()
+    {
+        if (GetPaletteColor("BabyBuddySurface") is Color headerFill)
+        {
+            Calendar.HeaderView.Background = new SolidColorBrush(headerFill);
+        }
+
+        if (GetPaletteColor("PrimaryDark") is Color todayFill)
+        {
+            Calendar.TodayHighlightBrush = new SolidColorBrush(todayFill);
+        }
+    }
+
+    private void OnCalendarBackClicked(object? sender, EventArgs e) => Calendar.Backward();
+
+    private void OnCalendarForwardClicked(object? sender, EventArgs e) => Calendar.Forward();
+
+    private void OnCalendarTodayClicked(object? sender, EventArgs e) => Calendar.DisplayDate = DateTime.Today;
 
     private async void OnCalendarBabyFilterClicked(object? sender, EventArgs e)
     {
