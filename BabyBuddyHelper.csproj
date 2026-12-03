@@ -48,6 +48,10 @@
 		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">21.0</SupportedOSPlatformVersion>
 		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">10.0.17763.0</SupportedOSPlatformVersion>
 		<TargetPlatformMinVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">10.0.17763.0</TargetPlatformMinVersion>
+		<!-- Syncfusion 35.2.x references WinRT.Runtime 2.3.1, but the .NET SDK's default Windows projection (10.0.19041.57) ships 2.2.0,
+		     so the app crashed at startup (#193). Projection .87 ships 2.3.1. Revisit when the SDK's default moves past it, or on a
+		     Syncfusion major. CI's windows-build only compiles: launch the Windows app after a Syncfusion, MAUI or SDK bump. -->
+		<WindowsSdkPackageVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">10.0.19041.87</WindowsSdkPackageVersion>
 	</PropertyGroup>
 
 	<ItemGroup>
