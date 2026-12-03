@@ -6,6 +6,18 @@
              x:Class="BabyBuddyHelper.UI.Pages.CalendarPage"
              Title="Calendar"
              BackgroundColor="{DynamicResource BabyBuddyBackground}">
+    <ContentPage.Resources>
+        <!--A quiet header control: no fill, a PrimaryDark glyph or label, and at least 48x48 dp to tap (#193)-->
+        <Style x:Key="CalendarHeaderButton" TargetType="Button">
+            <Setter Property="BackgroundColor" Value="Transparent" />
+            <Setter Property="TextColor" Value="{DynamicResource PrimaryDark}" />
+            <Setter Property="FontAttributes" Value="Bold" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="MinimumWidthRequest" Value="48" />
+            <Setter Property="MinimumHeightRequest" Value="48" />
+            <Setter Property="VerticalOptions" Value="Center" />
+        </Style>
+    </ContentPage.Resources>
     <Grid RowDefinitions="Auto, *" Padding="20" RowSpacing="16">
         <!--The baby filter shares the title row, so the time grid keeps its height on a short phone (#176)-->
         <Grid Grid.Row="0" ColumnDefinitions="*,Auto" ColumnSpacing="12" Margin="0,8,0,0">
@@ -32,7 +44,49 @@
                 DoubleTapped="OnCalendarDoubleTapped"
                 SelectedDate="{Binding SelectedDate, Mode=TwoWay}"
                 BackgroundColor="{DynamicResource BabyBuddySurface}"
+                ShowNavigationArrows="False"
+                ShowTodayButton="False"
                 MinimumHeightRequest="420">
+                <!--The built-in arrows and Today button are 35x32 dp, under the 48 dp minimum, and Syncfusion offers no size for them. Our own controls
+                    sit in the header template. The header and today brushes are set in CalendarPage.xaml.cs so they follow the active palette (#193)-->
+                <scheduler:SfScheduler.TodayTextStyle>
+                    <scheduler:SchedulerTextStyle TextColor="{StaticResource White}" />
+                </scheduler:SfScheduler.TodayTextStyle>
+                <scheduler:SfScheduler.HeaderView>
+                    <scheduler:SchedulerHeaderView Height="60">
+                        <scheduler:SchedulerHeaderView.HeaderTemplate>
+                            <DataTemplate>
+                                <Grid ColumnDefinitions="*,Auto,Auto,Auto" ColumnSpacing="4" VerticalOptions="Center">
+                                    <Label Grid.Column="0"
+                                           Text="{Binding Text}"
+                                           TextColor="{DynamicResource BabyBuddyText}"
+                                           FontAttributes="Bold"
+                                           LineBreakMode="TailTruncation"
+                                           VerticalOptions="Center"
+                                           Margin="8,0,0,0" />
+                                    <Button Grid.Column="1"
+                                            Text="‹"
+                                            FontSize="28"
+                                            SemanticProperties.Description="Previous week"
+                                            Style="{StaticResource CalendarHeaderButton}"
+                                            Clicked="OnCalendarBackClicked" />
+                                    <Button Grid.Column="2"
+                                            Text="Today"
+                                            SemanticProperties.Description="Go to today"
+                                            Style="{StaticResource CalendarHeaderButton}"
+                                            Padding="8,0"
+                                            Clicked="OnCalendarTodayClicked" />
+                                    <Button Grid.Column="3"
+                                            Text="›"
+                                            FontSize="28"
+                                            SemanticProperties.Description="Next week"
+                                            Style="{StaticResource CalendarHeaderButton}"
+                                            Clicked="OnCalendarForwardClicked" />
+                                </Grid>
+                            </DataTemplate>
+                        </scheduler:SchedulerHeaderView.HeaderTemplate>
+                    </scheduler:SchedulerHeaderView>
+                </scheduler:SfScheduler.HeaderView>
             </scheduler:SfScheduler>
         </Border>
 
