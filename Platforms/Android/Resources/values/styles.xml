@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Palette overlays. PaletteService layers the current palette's one over the activity's theme (at startup and on
+         a palette switch), so the native date and time dialogs, the focused entry underline and cursor, and the buttons
+         of the native alert, action-sheet and picker dialogs take the palette's PrimaryDark. They change colors only: the
+         dialogs keep the system font and shape. -->
+    <style name="BabyBuddyAccentBoy">
+        <item name="colorAccent">@color/boyPrimaryDark</item>
+        <item name="android:colorAccent">@color/boyPrimaryDark</item>
+        <item name="alertDialogTheme">@style/BabyBuddyAlertDialogBoy</item>
+        <item name="materialAlertDialogTheme">@style/BabyBuddyAlertDialogBoy</item>
+    </style>
+
+    <style name="BabyBuddyAccentGirl">
+        <item name="colorAccent">@color/girlPrimaryDark</item>
+        <item name="android:colorAccent">@color/girlPrimaryDark</item>
+        <item name="alertDialogTheme">@style/BabyBuddyAlertDialogGirl</item>
+        <item name="materialAlertDialogTheme">@style/BabyBuddyAlertDialogGirl</item>
+    </style>
+
+    <!-- MAUI's alert theme draws the buttons in colorPrimary, which it sets to the on-surface color (black); these
+         keep the rest of it and give the buttons the palette's PrimaryDark (at least 5:1 on the white dialog). -->
+    <style name="BabyBuddyAlertDialogBoy" parent="MauiAlertDialogTheme">
+        <item name="colorPrimary">@color/boyPrimaryDark</item>
+    </style>
+
+    <style name="BabyBuddyAlertDialogGirl" parent="MauiAlertDialogTheme">
+        <item name="colorPrimary">@color/girlPrimaryDark</item>
+    </style>
+</resources>
