@@ -30,11 +30,13 @@ namespace BabyBuddyHelper.UI.Services
         /// <summary>
         /// Applies the palette saved on this device. Called once at startup, before any page exists.
         /// </summary>
-        public static void ApplySaved()
+        public static void ApplySaved() => Swap(Saved());
+
+        //A missing or unreadable value (first run, or a name from another version) falls back to Boy
+        static PaletteStyle Saved()
         {
-            //A missing or unreadable value (first run, or a name from another version) falls back to Boy
             string saved = Preferences.Default.Get(PreferenceKey, nameof(PaletteStyle.Boy));
-            Swap(Enum.TryParse(saved, out PaletteStyle style) && Enum.IsDefined(style) ? style : PaletteStyle.Boy);
+            return Enum.TryParse(saved, out PaletteStyle style) && Enum.IsDefined(style) ? style : PaletteStyle.Boy;
         }
 
         public static void Apply(PaletteStyle style)
@@ -47,6 +49,9 @@ namespace BabyBuddyHelper.UI.Services
             Swap(style);
             Preferences.Default.Set(PreferenceKey, style.ToString());
             ApplyStatusBar();
+#if ANDROID
+            ApplyAccent(Microsoft.Maui.ApplicationModel.Platform.CurrentActivity?.Theme);
+#endif
             Changed?.Invoke(null, EventArgs.Empty);
         }
 
@@ -66,6 +71,23 @@ namespace BabyBuddyHelper.UI.Services
             }
 #endif
         }
+
+#if ANDROID
+        /// <summary>
+        /// Android only: layers the palette's overlay (`Platforms/Android/Resources/values/styles.xml`) over an activity's
+        /// theme, so the native date and time dialogs, the focused entry underline and cursor, and the buttons of the native
+        /// alert, action-sheet and picker dialogs take the palette's PrimaryDark. MainActivity calls it each time a theme is
+        /// applied to it, before any view exists; a palette switch calls it after the swap. Views and dialogs created
+        /// afterwards take the new color; ones already on screen keep theirs until their page is rebuilt (a modal when it
+        /// is reopened, a tab page when the app restarts).
+        /// </summary>
+        public static void ApplyAccent(global::Android.Content.Res.Resources.Theme? theme)
+        {
+            //The saved choice, not Current: the activity's first theme can be built before the app has swapped the saved
+            //palette in, and a switch saves the new choice before it gets here
+            theme?.ApplyStyle(Saved() == PaletteStyle.Girl ? Resource.Style.BabyBuddyAccentGirl : Resource.Style.BabyBuddyAccentBoy, true);
+        }
+#endif
 
         /// <summary>
         /// Android only: a modal page (Add task, Add baby, Add vaccine record) opens in a dialog with its own window, so
