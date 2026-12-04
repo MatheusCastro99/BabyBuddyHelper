@@ -139,8 +139,8 @@ public partial class BabyProfilePage : ContentPage
         }
     }
 
-    //A vaccine row reads: name, pencil, divider, status pill. When the name's longest word wouldn't fit beside the rest (a narrow phone,
-    //or large text) the word would break mid-word, so the pill moves under the name and the divider goes. Names that fit keep the row as is
+    //A vaccine row reads: name, pencil, chevron, divider, status pill. When the name's longest word wouldn't fit beside the rest (a narrow phone,
+    //or large text) the word would break mid-word, so the pill moves under the name and the divider goes, while the pencil and chevron stay beside the name. Names that fit keep the row as is
     private void OnVaccineRowSizeChanged(object? sender, EventArgs e)
     {
         if (sender is not Grid row || row.Width <= 0)
@@ -150,24 +150,25 @@ public partial class BabyProfilePage : ContentPage
 
         Label name = row.Children.OfType<Label>().First();
         Border pill = row.Children.OfType<Border>().First();
-        ImageButton pencil = row.Children.OfType<ImageButton>().First();
+        ImageButton pencil = row.Children.OfType<ImageButton>().First(x => x.ClassId == "Pencil");
+        ImageButton chevron = row.Children.OfType<ImageButton>().First(x => x.ClassId == "Chevron");
         BoxView divider = row.Children.OfType<BoxView>().First();
         VerticalStackLayout status = row.Children.OfType<VerticalStackLayout>().First();
 
         double wordWidth = WordFit.WidestWord(name, row);
         double pillWidth = pill.Measure(double.PositiveInfinity, double.PositiveInfinity).Width;
-        double room = row.Width - pencil.WidthRequest - divider.WidthRequest - pillWidth - 3 * row.ColumnSpacing - name.Margin.HorizontalThickness;
+        double room = row.Width - pencil.WidthRequest - chevron.WidthRequest - divider.WidthRequest - pillWidth - 4 * row.ColumnSpacing - name.Margin.HorizontalThickness;
         bool stacked = wordWidth > room;
 
-        row.ColumnDefinitions = stacked ? Columns("*", "Auto") : Columns("*", "Auto", "Auto", "Auto");
+        row.ColumnDefinitions = stacked ? Columns("*", "Auto", "Auto") : Columns("*", "Auto", "Auto", "Auto", "Auto");
         row.RowDefinitions = stacked ? Rows("Auto", "Auto", "Auto") : Rows("Auto", "Auto");
 
-        Grid.SetColumn(pill, stacked ? 0 : 3);
+        Grid.SetColumn(pill, stacked ? 0 : 4);
         Grid.SetRow(pill, stacked ? 1 : 0);
         pill.HorizontalOptions = stacked ? LayoutOptions.Start : LayoutOptions.Fill;
         divider.IsVisible = !stacked;
         Grid.SetRow(status, stacked ? 2 : 1);
-        Grid.SetColumnSpan(status, stacked ? 2 : 4);
+        Grid.SetColumnSpan(status, stacked ? 3 : 5);
     }
 
     private static ColumnDefinitionCollection Columns(params string[] lengths)
@@ -192,6 +193,21 @@ public partial class BabyProfilePage : ContentPage
         }
 
         return rows;
+    }
+
+    //Shows or hides this row's description. The open state lives in the row only: the page rebuilds the rows on every appearing, so they all start collapsed
+    private void OnVaccineDetailsClicked(object? sender, EventArgs e)
+    {
+        if (sender is not ImageButton { Parent: Grid row, BindingContext: VaccineRow vaccineRow } chevron)
+        {
+            return;
+        }
+
+        Label description = row.Children.OfType<VerticalStackLayout>().First().Children.OfType<Label>().First(x => x.ClassId == "Description");
+
+        description.IsVisible = !description.IsVisible;
+        chevron.Rotation = description.IsVisible ? 180 : 0;
+        SemanticProperties.SetDescription(chevron, description.IsVisible ? $"Hide about {vaccineRow.Name}" : $"Show about {vaccineRow.Name}");
     }
 
     private async void OnVaccineTapped(object? sender, TappedEventArgs e) => await OpenVaccineRecordAsync(sender);

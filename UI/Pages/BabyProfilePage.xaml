@@ -17,12 +17,13 @@
                         <TapGestureRecognizer Tapped="OnVaccineTapped" />
                     </Border.GestureRecognizers>
                     <!--OnVaccineRowSizeChanged moves the status pill under the name when the name's longest word wouldn't fit beside it-->
-                    <Grid ColumnDefinitions="*,Auto,Auto,Auto" RowDefinitions="Auto,Auto" ColumnSpacing="8" RowSpacing="4" SizeChanged="OnVaccineRowSizeChanged">
+                    <Grid ColumnDefinitions="*,Auto,Auto,Auto,Auto" RowDefinitions="Auto,Auto" ColumnSpacing="8" RowSpacing="4" SizeChanged="OnVaccineRowSizeChanged">
                         <Label Text="{Binding Name}" Style="{StaticResource ItemTitle}" VerticalOptions="Center" Margin="0,0,4,0" />
     
                         <!--The row tap is pointer/touch only; this button keeps the record reachable by keyboard and screen readers.
                             Same pencil as the task cards, drawn in a mid-tone of the current palette so it keeps 3:1 against the row. 48x48 touch area around an ~18px icon-->
                         <ImageButton Grid.Column="1"
+                                     ClassId="Pencil"
                                      Source="{DynamicResource EditIcon}"
                                      WidthRequest="48"
                                      HeightRequest="48"
@@ -32,12 +33,25 @@
                                      VerticalOptions="Center"
                                      SemanticProperties.Description="{Binding Name, StringFormat='Edit the {0} record'}"
                                      Clicked="OnOpenRecordClicked" />
+
+                        <!--Shows or hides the description; rows start collapsed and the open state isn't remembered. The same mid-tone icon as the pencil, turned 180 degrees when open-->
+                        <ImageButton Grid.Column="2"
+                                     ClassId="Chevron"
+                                     Source="{DynamicResource ChevronIcon}"
+                                     WidthRequest="48"
+                                     HeightRequest="48"
+                                     Padding="13"
+                                     Aspect="AspectFit"
+                                     BackgroundColor="Transparent"
+                                     VerticalOptions="Center"
+                                     SemanticProperties.Description="{Binding Name, StringFormat='Show about {0}'}"
+                                     Clicked="OnVaccineDetailsClicked" />
     
-                        <BoxView Grid.Column="2" WidthRequest="1" HeightRequest="20" Color="{DynamicResource BabyBuddyBorder}" VerticalOptions="Center" />
+                        <BoxView Grid.Column="3" WidthRequest="1" HeightRequest="20" Color="{DynamicResource BabyBuddyBorder}" VerticalOptions="Center" />
     
                         <!--The status is spelled out ("Not started", "1 of 3", "Complete", "Last: Oct 3", "Current"), never shown by color alone.
                             Complete and Current turn soft green; the text switches to PrimaryDarkText because the muted caption color is too faint on green-->
-                        <Border Grid.Column="3" Padding="10,4" BackgroundColor="{DynamicResource BabyBuddySecondary}" StrokeThickness="0" StrokeShape="RoundRectangle 10" VerticalOptions="Center">
+                        <Border Grid.Column="4" Padding="10,4" BackgroundColor="{DynamicResource BabyBuddySecondary}" StrokeThickness="0" StrokeShape="RoundRectangle 10" VerticalOptions="Center">
                             <Border.Triggers>
                                 <DataTrigger TargetType="Border" Binding="{Binding IsPillHighlighted}" Value="True">
                                     <Setter Property="BackgroundColor" Value="{DynamicResource BabyBuddySuccess}" />
@@ -53,7 +67,7 @@
                         </Border>
     
                         <!--Stacked rather than in separate grid rows: a stack skips the hidden status line, so rows without one keep the same spacing-->
-                        <VerticalStackLayout Grid.Row="1" Grid.ColumnSpan="4" Spacing="4">
+                        <VerticalStackLayout Grid.Row="1" Grid.ColumnSpan="5" Spacing="4">
                             <!--Next dose, due today, or a gentle overdue reminder. The wording carries the meaning, with no alarm styling-->
                             <!--Plain status line: a lone label, so the long overdue line can wrap-->
                             <Label Text="{Binding StatusLine}" IsVisible="{Binding HasPlainStatusLine}" Style="{StaticResource BodyText}" />
@@ -68,7 +82,7 @@
                                 </Border>
                             </FlexLayout>
     
-                            <Label Text="{Binding Description}" Style="{StaticResource BodyText}" />
+                            <Label Text="{Binding Description}" Style="{StaticResource BodyText}" ClassId="Description" IsVisible="False" />
                         </VerticalStackLayout>
                     </Grid>
                 </Border>
