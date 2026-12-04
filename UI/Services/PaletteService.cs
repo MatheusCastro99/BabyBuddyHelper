@@ -75,10 +75,11 @@ namespace BabyBuddyHelper.UI.Services
 #if ANDROID
         /// <summary>
         /// Android only: layers the palette's overlay (`Platforms/Android/Resources/values/styles.xml`) over an activity's
-        /// theme, so the native date and time dialogs, the focused entry underline and cursor, and the alert dialogs' buttons
-        /// take the palette's PrimaryDark. MainActivity calls it each time a theme is applied to it, before any view exists;
-        /// a palette switch calls it after the swap. Views and dialogs created afterwards take the new color; ones already on
-        /// screen keep theirs until their page is reopened.
+        /// theme, so the native date and time dialogs, the focused entry underline and cursor, and the buttons of the native
+        /// alert, action-sheet and picker dialogs take the palette's PrimaryDark. MainActivity calls it each time a theme is
+        /// applied to it, before any view exists; a palette switch calls it after the swap. Views and dialogs created
+        /// afterwards take the new color; ones already on screen keep theirs until their page is rebuilt (a modal when it
+        /// is reopened, a tab page when the app restarts).
         /// </summary>
         public static void ApplyAccent(global::Android.Content.Res.Resources.Theme? theme)
         {

@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Palette overlays. PaletteService layers the current palette's one over the activity's theme (at startup and on
-         a palette switch), so the native date and time dialogs, the focused entry underline and cursor, and the alert
-         dialogs' buttons take the palette's PrimaryDark. They change colors only: the dialogs keep the system font and shape. -->
+         a palette switch), so the native date and time dialogs, the focused entry underline and cursor, and the buttons
+         of the native alert, action-sheet and picker dialogs take the palette's PrimaryDark. They change colors only: the
+         dialogs keep the system font and shape. -->
     <style name="BabyBuddyAccentBoy">
         <item name="colorAccent">@color/boyPrimaryDark</item>
         <item name="android:colorAccent">@color/boyPrimaryDark</item>

@@ -143,7 +143,7 @@ The app has two palettes in place of a light / dark mode, and both follow these 
 - Girl: soft pink, rose and plum, with rose standing in for red
 - Success stays green in both palettes
 - Buttons fill with the firmer `PrimaryDark` so white button text reaches 4.5:1 contrast; the soft primary stays elsewhere
-- On Android the native date and time dialogs, the focused entry underline and cursor, and the alert dialogs' buttons take the palette's `PrimaryDark` as their accent, through a theme overlay per palette (`Platforms/Android/Resources/values/styles.xml`), and follow a switch; one already on screen keeps its color until its page is reopened. They stay native, with the system font and shape
+- On Android the native date and time dialogs, the focused entry underline and cursor, and the buttons of the native alert, action-sheet (the baby filter and select sheets) and picker (Chat's baby picker) dialogs take the palette's `PrimaryDark` as their accent, through a theme overlay per palette (`Platforms/Android/Resources/values/styles.xml`), and follow a switch; one already on screen keeps its color until its page is rebuilt (a modal when it is reopened, a tab page such as Chat when the app restarts). They stay native, with the system font and shape
 
 Avoid:
 
