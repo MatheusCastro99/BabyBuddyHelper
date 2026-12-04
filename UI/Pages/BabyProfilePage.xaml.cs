@@ -80,6 +80,13 @@ public partial class BabyProfilePage : ContentPage
 
         BindableLayout.SetItemsSource(VaccineList, CreateVaccineRows(_vaccineCatalog.Vaccines, recordsByVaccineId));
         BindableLayout.SetItemsSource(SeasonalVaccineList, CreateVaccineRows(_vaccineCatalog.RecurrentVaccines, recordsByVaccineId));
+
+        //BindableLayout can keep the existing row views when the list is replaced, so an open row would stay open on return from the editor.
+        //Every row starts collapsed instead (#196), and this also sets each chevron's screen-reader label
+        foreach (Grid row in VaccineList.Children.Concat(SeasonalVaccineList.Children).OfType<Border>().Select(x => x.Content).OfType<Grid>())
+        {
+            SetVaccineRowOpen(row, false);
+        }
     }
 
     private static List<VaccineRow> CreateVaccineRows(IEnumerable<VaccineModel> vaccines, Dictionary<Guid, VaccinationRecordModel> recordsByVaccineId) =>
@@ -195,19 +202,33 @@ public partial class BabyProfilePage : ContentPage
         return rows;
     }
 
-    //Shows or hides this row's description. The open state lives in the row only: the page rebuilds the rows on every appearing, so they all start collapsed
+    //Shows or hides this row's description. The open state lives in the row only, and ShowVaccineStatus collapses every row on each appearing
     private void OnVaccineDetailsClicked(object? sender, EventArgs e)
     {
-        if (sender is not ImageButton { Parent: Grid row, BindingContext: VaccineRow vaccineRow } chevron)
+        if (sender is not ImageButton { Parent: Grid row })
         {
             return;
         }
 
         Label description = row.Children.OfType<VerticalStackLayout>().First().Children.OfType<Label>().First(x => x.ClassId == "Description");
 
-        description.IsVisible = !description.IsVisible;
-        chevron.Rotation = description.IsVisible ? 180 : 0;
-        SemanticProperties.SetDescription(chevron, description.IsVisible ? $"Hide about {vaccineRow.Name}" : $"Show about {vaccineRow.Name}");
+        SetVaccineRowOpen(row, !description.IsVisible);
+    }
+
+    //The one place a row's open state is drawn: the description, the chevron's turn and its screen-reader label
+    private static void SetVaccineRowOpen(Grid row, bool open)
+    {
+        if (row.BindingContext is not VaccineRow vaccineRow)
+        {
+            return;
+        }
+
+        ImageButton chevron = row.Children.OfType<ImageButton>().First(x => x.ClassId == "Chevron");
+        Label description = row.Children.OfType<VerticalStackLayout>().First().Children.OfType<Label>().First(x => x.ClassId == "Description");
+
+        description.IsVisible = open;
+        chevron.Rotation = open ? 180 : 0;
+        SemanticProperties.SetDescription(chevron, open ? $"Hide about {vaccineRow.Name}" : $"Show about {vaccineRow.Name}");
     }
 
     private async void OnVaccineTapped(object? sender, TappedEventArgs e) => await OpenVaccineRecordAsync(sender);

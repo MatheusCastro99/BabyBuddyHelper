@@ -34,7 +34,8 @@
                                      SemanticProperties.Description="{Binding Name, StringFormat='Edit the {0} record'}"
                                      Clicked="OnOpenRecordClicked" />
 
-                        <!--Shows or hides the description; rows start collapsed and the open state isn't remembered. The same mid-tone icon as the pencil, turned 180 degrees when open-->
+                        <!--Shows or hides the description; rows start collapsed and the open state isn't remembered. The same mid-tone icon as the pencil, turned 180 degrees when open.
+                            Its screen-reader label ("Show about {Name}" / "Hide about {Name}") is set in code, in SetVaccineRowOpen-->
                         <ImageButton Grid.Column="2"
                                      ClassId="Chevron"
                                      Source="{DynamicResource ChevronIcon}"
@@ -44,7 +45,6 @@
                                      Aspect="AspectFit"
                                      BackgroundColor="Transparent"
                                      VerticalOptions="Center"
-                                     SemanticProperties.Description="{Binding Name, StringFormat='Show about {0}'}"
                                      Clicked="OnVaccineDetailsClicked" />
     
                         <BoxView Grid.Column="3" WidthRequest="1" HeightRequest="20" Color="{DynamicResource BabyBuddyBorder}" VerticalOptions="Center" />
