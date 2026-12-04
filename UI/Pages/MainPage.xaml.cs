@@ -25,6 +25,7 @@ namespace BabyBuddyHelper.UI.Pages
         private readonly IBabyFilterService _babyFilterService;
         private DateTime currentDate;
         private bool _isNavigating;
+        private bool _returnFocusToAddProfile;
         private Window? _resumedWindow;
 
         public int MonthsUntilDue { get; private set; }
@@ -90,6 +91,8 @@ namespace BabyBuddyHelper.UI.Pages
             RefreshDashboardState();
             RefreshBabyCards();
             HookWindowResumed();
+
+            ReturnFocusToAddProfile();
 
             _ = Companion.GreetAsync();
         }
@@ -292,7 +295,31 @@ namespace BabyBuddyHelper.UI.Pages
 
         private async void OnAddBabyProfileClicked(object? sender, EventArgs e)
         {
+            _returnFocusToAddProfile = true;
             await Navigation.PushModalAsync(new AddBabyPage(_babyProfileService));
+        }
+
+        //Closing Add baby out of touch mode (hardware or injected key input) leaves Android's focus on Shell's page container,
+        //which draws its default focus highlight, a grey, over the whole page. Focus goes back to the control that opened the modal.
+        //Touch mode (the soft keyboard and taps) shows no highlight, so nothing moves there. Only a close of that modal sets the flag.
+        private void ReturnFocusToAddProfile()
+        {
+            if (!_returnFocusToAddProfile)
+            {
+                return;
+            }
+
+            _returnFocusToAddProfile = false;
+
+#if ANDROID
+            Dispatcher.Dispatch(() =>
+            {
+                if (AddProfileButton.Handler?.PlatformView is Android.Views.View { IsInTouchMode: false } nativeButton)
+                {
+                    nativeButton.RequestFocus();
+                }
+            });
+#endif
         }
 
         //Editing and deleting live on the profile page (ADR-004); the card only opens it
