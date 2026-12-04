@@ -106,7 +106,7 @@ public partial class ChatPage : ContentPage
         SetupState.IsVisible = !hasKey;
         ChatState.IsVisible = hasKey;
         TalkingAboutLabel.IsVisible = hasKey;
-        BabyPicker.IsVisible = hasKey;
+        BabyPickerBox.IsVisible = hasKey;
         LayOutCubHeading();
         Dispatcher.Dispatch(SizeConversation);
     }
@@ -173,7 +173,7 @@ public partial class ChatPage : ContentPage
     {
         //Without a key there is only "Cub" and the tagline, so everything goes back to its one-row place (a key removed in the settings
         //popup can leave the heading under Cub and the gear from an earlier layout)
-        if (!BabyPicker.IsVisible)
+        if (!BabyPickerBox.IsVisible)
         {
             PlaceCubHeading(headingBelow: false, fits: true);
             return;
@@ -184,21 +184,21 @@ public partial class ChatPage : ContentPage
             return;
         }
 
-        //The picker is measured at its natural width, so a cap from an earlier layout can't make a longer name look like it fits
-        BabyPicker.MaximumWidthRequest = double.PositiveInfinity;
+        //The picker box is measured at its natural width, so a cap from an earlier layout can't make a longer name look like it fits
+        BabyPickerBox.MaximumWidthRequest = double.PositiveInfinity;
 
         double columnWidth = CubCardGrid.Width - CubIconFrame.WidthRequest - SettingsButton.WidthRequest - 2 * CubCardGrid.ColumnSpacing;
         double nameWidth = CubName.Measure(double.PositiveInfinity, double.PositiveInfinity).Width;
         double labelWidth = TalkingAboutLabel.Measure(double.PositiveInfinity, double.PositiveInfinity).Width;
-        double pickerWidth = BabyPicker.Measure(double.PositiveInfinity, double.PositiveInfinity).Width;
+        double pickerWidth = BabyPickerBox.Measure(double.PositiveInfinity, double.PositiveInfinity).Width;
         bool headingBelow = pickerWidth > columnWidth;
         double headingWidth = headingBelow ? CubCardGrid.Width : columnWidth;
         double lineWidth = nameWidth + labelWidth + pickerWidth + 2 * CubHeading.ColumnSpacing;
         bool fits = lineWidth <= headingWidth;
 
         //The picker never gets more than the room it has: the whole heading width on its own line, what is left beside the label
-        //inline. Only a name longer than the whole card is cut short inside the picker, instead of running past the card
-        BabyPicker.MaximumWidthRequest = fits
+        //inline. Only a name longer than the whole card is cut short inside the picker box, instead of running past the card
+        BabyPickerBox.MaximumWidthRequest = fits
             ? Math.Max(0, headingWidth - nameWidth - labelWidth - 2 * CubHeading.ColumnSpacing)
             : headingWidth;
 
@@ -213,9 +213,9 @@ public partial class ChatPage : ContentPage
         Grid.SetColumnSpan(CubHeading, headingBelow ? 3 : 1);
         CubCardGrid.RowSpacing = headingBelow ? 10 : 0;
 
-        Grid.SetRow(BabyPicker, fits ? 0 : 1);
-        Grid.SetColumn(BabyPicker, fits ? 2 : 0);
-        Grid.SetColumnSpan(BabyPicker, fits ? 1 : 3);
+        Grid.SetRow(BabyPickerBox, fits ? 0 : 1);
+        Grid.SetColumn(BabyPickerBox, fits ? 2 : 0);
+        Grid.SetColumnSpan(BabyPickerBox, fits ? 1 : 3);
         Grid.SetColumnSpan(TalkingAboutLabel, fits ? 1 : 2);
         Grid.SetRow(CubTagline, fits ? 1 : 2);
     }

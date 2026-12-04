@@ -4,8 +4,11 @@
              xmlns:controls="clr-namespace:BabyBuddyHelper.UI.Controls"
              x:Class="BabyBuddyHelper.UI.Pages.ChatPage"
              Title="Talk to Cub"
+             Shell.TabBarIsVisible="{OnPlatform Default=False, WinUI=True}"
              BackgroundColor="{DynamicResource BabyBuddyBackground}">
 
+    <!--A pushed page hides the tab bar so nothing sits above the keyboard. Windows keeps its top tab row: it also holds the palette
+        switch, and the keyboard problem does not arise there (#197)-->
     <ContentPage.Resources>
         <!--The parent's messages sit on the right and Cub's on the left; the thinking and failure lines are plain text, not bubbles.
             Bubbles are capped in width, so a long message wraps instead of filling the row.
@@ -113,13 +116,24 @@
                                Text="– is talking about:"
                                Style="{StaticResource BodyText}"
                                VerticalOptions="Center" />
-                        <Picker x:Name="BabyPicker"
+                        <!--The field box AddBabyPage uses for its pickers; the picker inside is transparent so the box shows through. The box is what
+                            the layout measures, caps and moves (LayOutCubHeading), and what shows or hides with the key-->
+                        <Border x:Name="BabyPickerBox"
                                 Grid.Column="2"
                                 IsVisible="False"
                                 HorizontalOptions="Start"
                                 VerticalOptions="Center"
-                                SemanticProperties.Description="Which baby Cub can know about"
-                                SelectedIndexChanged="OnBabyPickerSelectedIndexChanged" />
+                                BackgroundColor="{DynamicResource BabyBuddySurfaceAlt}"
+                                Stroke="{DynamicResource BabyBuddyBorder}"
+                                StrokeShape="RoundRectangle 12"
+                                Padding="10,8">
+                            <Picker x:Name="BabyPicker"
+                                    BackgroundColor="Transparent"
+                                    TextColor="{DynamicResource BabyBuddyText}"
+                                    MinimumHeightRequest="48"
+                                    SemanticProperties.Hint="Which baby Cub can know about"
+                                    SelectedIndexChanged="OnBabyPickerSelectedIndexChanged" />
+                        </Border>
 
                         <Label x:Name="CubTagline" Grid.Row="1" Grid.ColumnSpan="3" Text="Here for everyday tips and a kind word." Style="{StaticResource BodyText}" />
                     </Grid>
