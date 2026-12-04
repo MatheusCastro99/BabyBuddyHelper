@@ -261,7 +261,7 @@ public partial class ChatPage : ContentPage
         try
         {
             //The style and length are read at send time, like the baby picker, so a change in the popup applies from the next message
-            outcome = await _cubReplyService.AskAsync([.. _history, message], GetPickedBabyContext(), _personalityStore.Load(), _closing.Token);
+            outcome = await _cubReplyService.AskAsync((ChatTurn[])[.. _history, message], GetPickedBabyContext(), _personalityStore.Load(), _closing.Token);
         }
         catch (OperationCanceledException) //The page was closed: there is no one left to show the reply to
         {
