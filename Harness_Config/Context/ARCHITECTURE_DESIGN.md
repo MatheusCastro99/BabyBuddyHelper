@@ -250,5 +250,5 @@ Never edit or delete a migration that is merged: add a new one. `dotnet ef migra
 ### Theme
 
 - The app is pinned to the light theme (`App.xaml.cs`, through `UserAppTheme`); the boy and girl palettes take the place of a dark mode (UI_GUIDELINES.md).
-- `PaletteService` applies the palette and saves the choice in Preferences (a device UI setting, not database data). On Android it also paints the status bar in the palette's `BabyBuddyBackground` with dark icons (CommunityToolkit `StatusBar`), at window creation and after each switch, and gives each modal's own dialog window the same color and icons when it opens.
+- `PaletteService` applies the palette and saves the choice in Preferences (a device UI setting, not database data). On Android it also paints the status bar in the palette's `BabyBuddyBackground` with dark icons (CommunityToolkit `StatusBar`), at window creation and after each switch, and gives each modal's own dialog window the same color and icons when it opens. It also layers the palette's theme overlay (`Platforms/Android/Resources/values/styles.xml`) over the activity's theme, from `MainActivity` each time a theme is applied and after each switch, so the native dialogs, pickers and entry underline take the palette's `PrimaryDark`.
 - The Windows title bar uses the nav bar colors through a MAUI `TitleBar`.

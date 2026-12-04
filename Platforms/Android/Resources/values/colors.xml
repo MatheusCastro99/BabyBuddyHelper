@@ -2,5 +2,10 @@
 <resources>
     <color name="colorPrimary">#512BD4</color>
     <color name="colorPrimaryDark">#2B0B98</color>
-    <color name="colorAccent">#2B0B98</color>
+    <!-- The palettes' PrimaryDark (BoyPalette.xaml and GirlPalette.xaml): the accent of the native dialogs, pickers and
+         entry underline (styles.xml). The theme's accent starts as the Boy one, the default palette, so nothing drawn
+         before the palette overlay applies is in the template's indigo. -->
+    <color name="boyPrimaryDark">#467392</color>
+    <color name="girlPrimaryDark">#9C5078</color>
+    <color name="colorAccent">@color/boyPrimaryDark</color>
 </resources>
