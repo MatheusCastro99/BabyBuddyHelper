@@ -4,8 +4,10 @@
              xmlns:controls="clr-namespace:BabyBuddyHelper.UI.Controls"
              x:Class="BabyBuddyHelper.UI.Pages.BabyProfilePage"
              Title="Baby Profile"
+             Shell.TabBarIsVisible="{OnPlatform Default=False, WinUI=True}"
              BackgroundColor="{DynamicResource BabyBuddyBackground}">
 
+    <!--A pushed page hides the tab bar. Windows keeps its top tab row: it also holds the palette switch (#197)-->
     <ContentPage.Resources>
         <ResourceDictionary>
             <!--One vaccine row, shared by the routine and seasonal lists-->
