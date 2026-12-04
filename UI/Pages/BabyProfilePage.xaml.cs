@@ -80,6 +80,13 @@ public partial class BabyProfilePage : ContentPage
 
         BindableLayout.SetItemsSource(VaccineList, CreateVaccineRows(_vaccineCatalog.Vaccines, recordsByVaccineId));
         BindableLayout.SetItemsSource(SeasonalVaccineList, CreateVaccineRows(_vaccineCatalog.RecurrentVaccines, recordsByVaccineId));
+
+        //BindableLayout can keep the existing row views when the list is replaced, so an open row would stay open on return from the editor.
+        //Every row starts collapsed instead (#196), and this also sets each chevron's screen-reader label
+        foreach (Grid row in VaccineList.Children.Concat(SeasonalVaccineList.Children).OfType<Border>().Select(x => x.Content).OfType<Grid>())
+        {
+            SetVaccineRowOpen(row, false);
+        }
     }
 
     private static List<VaccineRow> CreateVaccineRows(IEnumerable<VaccineModel> vaccines, Dictionary<Guid, VaccinationRecordModel> recordsByVaccineId) =>
@@ -139,8 +146,8 @@ public partial class BabyProfilePage : ContentPage
         }
     }
 
-    //A vaccine row reads: name, pencil, divider, status pill. When the name's longest word wouldn't fit beside the rest (a narrow phone,
-    //or large text) the word would break mid-word, so the pill moves under the name and the divider goes. Names that fit keep the row as is
+    //A vaccine row reads: name, pencil, chevron, divider, status pill. When the name's longest word wouldn't fit beside the rest (a narrow phone,
+    //or large text) the word would break mid-word, so the pill moves under the name and the divider goes, while the pencil and chevron stay beside the name. Names that fit keep the row as is
     private void OnVaccineRowSizeChanged(object? sender, EventArgs e)
     {
         if (sender is not Grid row || row.Width <= 0)
@@ -150,24 +157,25 @@ public partial class BabyProfilePage : ContentPage
 
         Label name = row.Children.OfType<Label>().First();
         Border pill = row.Children.OfType<Border>().First();
-        ImageButton pencil = row.Children.OfType<ImageButton>().First();
+        ImageButton pencil = row.Children.OfType<ImageButton>().First(x => x.ClassId == "Pencil");
+        ImageButton chevron = row.Children.OfType<ImageButton>().First(x => x.ClassId == "Chevron");
         BoxView divider = row.Children.OfType<BoxView>().First();
         VerticalStackLayout status = row.Children.OfType<VerticalStackLayout>().First();
 
         double wordWidth = WordFit.WidestWord(name, row);
         double pillWidth = pill.Measure(double.PositiveInfinity, double.PositiveInfinity).Width;
-        double room = row.Width - pencil.WidthRequest - divider.WidthRequest - pillWidth - 3 * row.ColumnSpacing - name.Margin.HorizontalThickness;
+        double room = row.Width - pencil.WidthRequest - chevron.WidthRequest - divider.WidthRequest - pillWidth - 4 * row.ColumnSpacing - name.Margin.HorizontalThickness;
         bool stacked = wordWidth > room;
 
-        row.ColumnDefinitions = stacked ? Columns("*", "Auto") : Columns("*", "Auto", "Auto", "Auto");
+        row.ColumnDefinitions = stacked ? Columns("*", "Auto", "Auto") : Columns("*", "Auto", "Auto", "Auto", "Auto");
         row.RowDefinitions = stacked ? Rows("Auto", "Auto", "Auto") : Rows("Auto", "Auto");
 
-        Grid.SetColumn(pill, stacked ? 0 : 3);
+        Grid.SetColumn(pill, stacked ? 0 : 4);
         Grid.SetRow(pill, stacked ? 1 : 0);
         pill.HorizontalOptions = stacked ? LayoutOptions.Start : LayoutOptions.Fill;
         divider.IsVisible = !stacked;
         Grid.SetRow(status, stacked ? 2 : 1);
-        Grid.SetColumnSpan(status, stacked ? 2 : 4);
+        Grid.SetColumnSpan(status, stacked ? 3 : 5);
     }
 
     private static ColumnDefinitionCollection Columns(params string[] lengths)
@@ -192,6 +200,35 @@ public partial class BabyProfilePage : ContentPage
         }
 
         return rows;
+    }
+
+    //Shows or hides this row's description. The open state lives in the row only, and ShowVaccineStatus collapses every row on each appearing
+    private void OnVaccineDetailsClicked(object? sender, EventArgs e)
+    {
+        if (sender is not ImageButton { Parent: Grid row })
+        {
+            return;
+        }
+
+        Label description = row.Children.OfType<VerticalStackLayout>().First().Children.OfType<Label>().First(x => x.ClassId == "Description");
+
+        SetVaccineRowOpen(row, !description.IsVisible);
+    }
+
+    //The one place a row's open state is drawn: the description, the chevron's turn and its screen-reader label
+    private static void SetVaccineRowOpen(Grid row, bool open)
+    {
+        if (row.BindingContext is not VaccineRow vaccineRow)
+        {
+            return;
+        }
+
+        ImageButton chevron = row.Children.OfType<ImageButton>().First(x => x.ClassId == "Chevron");
+        Label description = row.Children.OfType<VerticalStackLayout>().First().Children.OfType<Label>().First(x => x.ClassId == "Description");
+
+        description.IsVisible = open;
+        chevron.Rotation = open ? 180 : 0;
+        SemanticProperties.SetDescription(chevron, open ? $"Hide about {vaccineRow.Name}" : $"Show about {vaccineRow.Name}");
     }
 
     private async void OnVaccineTapped(object? sender, TappedEventArgs e) => await OpenVaccineRecordAsync(sender);
