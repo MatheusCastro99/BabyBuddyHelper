@@ -299,9 +299,11 @@ namespace BabyBuddyHelper.UI.Pages
             await Navigation.PushModalAsync(new AddBabyPage(_babyProfileService));
         }
 
-        //Closing Add baby out of touch mode (hardware or injected key input) leaves Android's focus on Shell's page container,
-        //which draws its default focus highlight, a grey, over the whole page. Focus goes back to the control that opened the modal.
-        //Touch mode (the soft keyboard and taps) shows no highlight, so nothing moves there. Only a close of that modal sets the flag.
+        //Closing Add baby after key input (hardware or injected) can leave Android's focus on Shell's page container, which draws
+        //its default focus highlight, a grey, over the whole page. A tapped Save puts Android back in touch mode, but the grey drawn
+        //at the close stays. Out of touch mode, focus goes back to the control that opened the modal. In touch mode the stale focus
+        //is cleared, which removes the grey and leaves nothing focused, as after any tap. Opening Add baby from here sets the flag;
+        //the OnAppearing that follows its close uses it up.
         private void ReturnFocusToAddProfile()
         {
             if (!_returnFocusToAddProfile)
@@ -314,7 +316,16 @@ namespace BabyBuddyHelper.UI.Pages
 #if ANDROID
             Dispatcher.Dispatch(() =>
             {
-                if (AddProfileButton.Handler?.PlatformView is Android.Views.View { IsInTouchMode: false } nativeButton)
+                if (AddProfileButton.Handler?.PlatformView is not Android.Views.View nativeButton)
+                {
+                    return;
+                }
+
+                if (nativeButton.IsInTouchMode)
+                {
+                    nativeButton.RootView?.FindFocus()?.ClearFocus();
+                }
+                else
                 {
                     nativeButton.RequestFocus();
                 }
