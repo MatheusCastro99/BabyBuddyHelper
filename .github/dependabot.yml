@@ -12,6 +12,18 @@ updates:
     schedule:
       interval: "weekly"
     open-pull-requests-limit: 5
+    # Stay on .NET 10 LTS until the move to .NET 11 after v1.0 (#211): no semver-major bump of the .NET-line packages.
+    # Lift this rule in that issue. Per GitHub, ignore applies to version and security updates; a security update
+    # goes to the lowest patched version, normally inside the current major, so it is not blocked in practice.
+    ignore:
+      - dependency-name: "Microsoft.Maui.*"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "Microsoft.Extensions.*"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "Microsoft.EntityFrameworkCore*"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "dotnet-ef"
+        update-types: ["version-update:semver-major"]
     groups:
       # Security updates for any NuGet package, in one PR
       nuget-security:
