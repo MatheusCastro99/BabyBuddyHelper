@@ -291,7 +291,7 @@ Epic: Issue #92. Sub-phases run in order, one issue and one PR each.
 
 > 7.3 Dependency sort-out (Issue #205):
 
-- CommunityToolkit.Maui 16; the .NET 11 majors (EF tools, Logging.Debug, MAUI Controls) are declined with a Dependabot ignore rule until the move to .NET 11 after v1.0 (Issue #211); `windows-build` installs and restores only the Windows target
+- CommunityToolkit.Maui 16; the .NET 11 majors (EF tools, Logging.Debug, MAUI Controls) are declined with a Dependabot ignore rule until the move to .NET 11 after v1.0 (Issue #211); `windows-build` restores and builds only the Windows target (the `maui-windows` install still pulls the mobile packs)
 
 ---
 
