@@ -62,6 +62,14 @@
 
 ✅ "Last updated" date on a baby's weight and height, shown on the baby profile
 
+✅ Screen-reader (TalkBack) names and headings
+
+✅ Text up to 200% without clipping
+
+✅ Toast messages read aloud by the screen reader
+
+✅ Collapsible vaccine rows on the baby profile
+
 ## Planned Features:
 
 App store release for mobile and desktop

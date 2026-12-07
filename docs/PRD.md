@@ -7,7 +7,7 @@ BabyBuddyHelper is an offline-first parenting companion that helps parents and c
 - **Language**: C#
 - **Framework**: .NET MAUI
 - **Version**: .NET 10
-- **App Type**: Cross-platform mobile and desktop application (iOS, Android, Windows, macOS)
+- **App Type**: Cross-platform mobile and desktop application (Android and Windows for v1.0; iOS and macOS planned for v1.1)
 
 ## Custom Data Types
 ```
