@@ -143,6 +143,7 @@ The app has two palettes in place of a light / dark mode, and both follow these 
 - Girl: soft pink, rose and plum, with rose standing in for red
 - Success stays green in both palettes
 - Buttons fill with the firmer `PrimaryDark` so white button text reaches 4.5:1 contrast; the soft primary stays elsewhere
+- Typed text uses `BabyBuddyText`; placeholders, secondary text and unselected tabs use `BabyBuddyMuted`. Both are set per palette to keep text at 4.5:1 contrast. A disabled state may stay grey
 - On Android the native date and time dialogs, the focused entry underline and cursor, and the buttons of the native alert, action-sheet (the baby filter and select sheets) and picker (Chat's baby picker) dialogs take the palette's `PrimaryDark` as their accent, through a theme overlay per palette (`Platforms/Android/Resources/values/styles.xml`), and follow a switch; one already on screen keeps its color until its page is rebuilt (a modal when it is reopened, a tab page when the app restarts). They stay native, with the system font and shape
 
 Avoid:
@@ -214,7 +215,7 @@ The dashboard should feel supportive and informative, not overloaded.
 
 On Android the greeting card carries the boy / girl palette switch at its top right, beside the greeting line; on Windows the switch stays on the tab row. The dashboard refreshes when the app comes back from the background, so the countdown, the week count, the ages and the vaccine tags are never a day stale.
 
-The countdown headline wraps instead of truncating, so it is never cut off on a phone. The three stat tiles read Week, Tasks and Babies over one short line: "Nothing planned" or "{n} planned", "None yet" or "{n} done", "None yet", "1 baby" or "{n} babies". The tiles sit side by side; when a title would not fit its column (a narrow phone or large text) they become three full-width rows, emoji on the left. Android phones are locked to portrait: a landscape phone leaves too little height for the lists and forms (#176).
+The countdown headline wraps instead of truncating, so it is never cut off on a phone. The three stat tiles read Week, Tasks and Babies over one short line: "Nothing planned" or "{n} planned", "None yet" or "{n} done", "None yet", "1 baby" or "{n} babies". The tiles sit side by side; when a title would not fit its column (a narrow phone or large text) they become three full-width rows, emoji on the left. Android is locked to portrait: the lock is set on the app's only Android activity, so it covers the whole app on every Android device, and a landscape phone would leave too little height for the lists and forms (#176). One exception: Android 16 ignores the lock on large screens (sw600dp and up) for apps that target API 36.
 
 Each baby card can carry one gentle vaccine tag under the age: "Due today: {vaccine}" or "Due soon: {vaccine}". Due today wins over due soon. For several vaccines the tag reads "{label}: N vaccines · check baby profile". Overdue never shows on the dashboard (it stays a gentle reminder on the profile). The tag is spelled out in words, never color alone, and uses the soft blue DueTag style with no alarm styling.
 
@@ -477,6 +478,7 @@ What the app does today:
 - Page titles are headings (Level1) and section titles Level2; a label that only borrows the look sets HeadingLevel to None.
 - Cub, the tile emoji and the palette symbols are decorative and out of the accessibility tree.
 - Every toast is announced to the screen reader through ToastService.
+- Text contrast is 4.5:1 in both palettes: typed text uses `BabyBuddyText`; placeholders, secondary text and the unselected tab labels use `BabyBuddyMuted`. A disabled control may stay grey.
 
 ---
 

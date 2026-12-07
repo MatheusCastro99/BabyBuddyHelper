@@ -277,19 +277,20 @@ Epic: Issue #92. Sub-phases run in order, one issue and one PR each.
 
 ---
 
-## Phase 7: Mobile ready (Epic #167)
+## Phase 7: Mobile ready (Epic #167) CONCLUDED
 
-> 7.1 CI builds the mobile targets (Issue #71):
+> 7.1 CI builds the mobile targets (Issue #71): CONCLUDED
 
 - Android on every pull request for v1.0 (CI already builds Windows); iOS and Mac Catalyst in v1.1
 
-> 7.2 Mobile UI/UX polish (Issue #72):
+> 7.2 Mobile UI/UX polish (Issue #72): CONCLUDED
 
-- 7.2a Known fixes (Issue #175): resume refresh, the priority counter, the palette switch on mobile, the status bar, chat picker clipping, 48 dp targets, landscape Add task
-- 7.2b Phone-width audit (Issue #176): every page checked with the ux-design skill
-- 7.2c Accessibility pass (Issue #177): TalkBack and large fonts
+- 7.2a Known fixes (Issue #175): CONCLUDED: resume refresh, the priority counter, the palette switch on mobile, the status bar, chat picker clipping, 48 dp targets
+- 7.2b Phone-width audit (Issue #176): CONCLUDED: every page checked with the ux-design skill
+- 7.2c Accessibility pass (Issue #177): CONCLUDED: TalkBack and large fonts
+- The audit findings the owner deferred from 7.2b shipped as Issues #191 to #197: Home focus after Add baby (#191), more room for the checklist task title (#192), 48 dp scheduler header controls and palette colours (#193), a compact header on modal pages (#194), Android dialogs and pickers in the palette (#195), collapsible vaccine rows on the baby profile (#196), and the tab bar hidden on pushed pages (#197)
 
-> 7.3 Dependency sort-out (Issue #205):
+> 7.3 Dependency sort-out (Issue #205): CONCLUDED
 
 - CommunityToolkit.Maui 16; the .NET 11 majors (EF tools, Logging.Debug, MAUI Controls) are declined with a Dependabot ignore rule until the move to .NET 11 after v1.0 (Issue #211); `windows-build` restores and builds only the Windows target (the `maui-windows` install still pulls the mobile packs)
 
@@ -327,7 +328,7 @@ Epic: Issue #92. Sub-phases run in order, one issue and one PR each.
 
 - The Google Play and Microsoft Store listings, content ratings, the rollout, and the README install section
 
-> Order: 6.1 and 6.2 come first, then 7.1 and 7.2. 8.1, 8.2 and 8.3 don't depend on Phases 6 and 7 and can run in between. 8.5 and 8.6 run side by side, then 8.4 and 8.7.
+> Order: 6.1 and 6.2 come first, then 7.1, 7.2 and 7.3. 8.1, 8.2 and 8.3 don't depend on Phases 6 and 7 and can run in between. 8.5 and 8.6 run side by side, then 8.4 and 8.7.
 
 ---
 

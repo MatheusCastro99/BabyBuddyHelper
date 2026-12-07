@@ -8,11 +8,11 @@
 [![Status](https://img.shields.io/badge/Status-Active%20Development-orange)](https://github.com/MatheusCastro99/BabyBuddyHelper)
 
 [![.NET](https://img.shields.io/badge/.NET%20MAUI-Cross--Platform-blue)](https://learn.microsoft.com/dotnet/maui/)
-[![Platforms](https://img.shields.io/badge/Platforms-Windows%20%7C%20Android%20%7C%20iOS%20%7C%20macOS-success)](https://learn.microsoft.com/dotnet/maui/)
+[![Platforms](https://img.shields.io/badge/Platforms-Windows%20%7C%20Android%20(iOS%20%26%20macOS%20in%20v1.1)-success)](https://learn.microsoft.com/dotnet/maui/)
 
 BabyBuddyHelper is a cross-platform parenting companion built with .NET MAUI. Today, it helps parents and caregivers organize tasks, track appointments, manage baby profiles, and visualize schedules through checklist and calendar experiences.
 
-The project is currently a functional prototype in active development. Phase 4 (vaccine tracker) and its follow-ups are concluded. Phase 5 is concluded too: it added a dual UI mode (a boy / girl palette in place of a light / dark mode) and brought the companion to life with interactive animations, the chat page and the settings for the caregiver's own API key, a carefully scoped AI helper (Cub answers in the chat through Claude, on the caregiver's own key), and a light personality adjustment, with a check on every reply. Phase 6 is concluded too: user data now survives app updates through EF Core migrations, and unused package references are gone. Phases 7 and 8 finish the road to v1.0, a first release on Android and Windows: mobile readiness (mobile CI and a mobile UI/UX polish pass), then release and distribution (Google Play, the Microsoft Store and a Windows download). The shipped task, appointment, baby-profile, vaccine, and filtering experience stays as it is.
+The project is currently a functional prototype in active development. Phase 4 (vaccine tracker) and its follow-ups are concluded. Phase 5 is concluded too: it added a dual UI mode (a boy / girl palette in place of a light / dark mode) and brought the companion to life with interactive animations, the chat page and the settings for the caregiver's own API key, a carefully scoped AI helper (Cub answers in the chat through Claude, on the caregiver's own key), and a light personality adjustment, with a check on every reply. Phase 6 is concluded too: user data now survives app updates through EF Core migrations, and unused package references are gone. Phase 7 is concluded too: the app is mobile ready, with Android in CI, a phone-width polish pass and an accessibility pass (screen-reader names, text up to 200% without clipping). Phase 8 finishes the road to v1.0, a first release on Android and Windows: release and distribution (Google Play, the Microsoft Store and a Windows download). The shipped task, appointment, baby-profile, vaccine, and filtering experience stays as it is.
 
 ## Vision and Experience
 
@@ -58,6 +58,7 @@ The current experience already includes an animated companion character (Cub wav
 - Built-in US CDC vaccine list (birth to 6 years) on each profile, with a disclaimer
 - Per-baby vaccination records (doses given, last and next dose dates), added and edited from the profile
 - Vaccine status per vaccine (doses given, next dose, gentle overdue reminder)
+- Collapsible vaccine rows on the profile: each row shows the name, status and edit, with the description a tap away
 - Due soon / due today tag on the dashboard baby cards and the profile's vaccine rows
 - Seasonal vaccines (flu, COVID-19) tracked on the profile
 - Link tasks and appointments to specific baby profiles
@@ -84,6 +85,12 @@ The current experience already includes an animated companion character (Cub wav
 - Palette switch: on the tab row on Windows, at the top right of the Home card on Android
 - The choice is saved on the device and applied at startup
 
+### Accessibility
+
+- Screen-reader (TalkBack) names and headings
+- Text up to 200% without clipping
+- Toast messages are read aloud
+
 ### Data & Reliability
 
 - Local, offline-first storage on the device (EF Core + SQLite)
@@ -93,12 +100,11 @@ The current experience already includes an animated companion character (Cub wav
 
 - Windows
 - Android
-- iOS
-- macOS
+- iOS and macOS are planned for v1.1, after the first release
 
 ## Planned Direction
 
-- A first release: mobile polish and distribution (app stores or direct downloads)
+- A first release: distribution (app stores or direct downloads)
 - User accounts, cloud synchronization, and backup and restore; later, sharing with family
 - Later, personalized advice based on the baby's age and development stage
 
@@ -392,7 +398,7 @@ This project follows modern software engineering practices:
 ### Medium Term (Phases 6 to 8: the road to v1.0)
 
 - Phase 6, release-safe data: EF Core migrations, and removing unused package references (shipped)
-- Phase 7, mobile ready: mobile targets in CI (Android first), and a mobile UI/UX polish pass with an accessibility check
+- Phase 7, mobile ready: mobile targets in CI (Android first), and a mobile UI/UX polish pass with an accessibility check (shipped)
 - Phase 8, release and distribution: app identity, a privacy policy, a real-key check of Cub's chat, the signed Android build on Google Play, the Windows build on the Microsoft Store and as a download on GitHub, and the store listings
 - iOS follows after v1.0
 
