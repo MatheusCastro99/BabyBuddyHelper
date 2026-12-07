@@ -119,7 +119,7 @@
 	<ItemGroup>
 		<!-- Added ahead of use (#95) so a build problem on a mobile target shows before the chat UI (#100) and the
 		     Claude client (#96) depend on them. Only Remote/ references the Anthropic SDK. -->
-		<PackageReference Include="Anthropic" Version="13.13.0" />
+		<PackageReference Include="Anthropic" Version="13.17.0" />
 		<PackageReference Include="CommunityToolkit.Maui" Version="16.0.0" />
 		<PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="10.0.15" />
 		<PackageReference Include="Microsoft.Maui.Controls" Version="10.0.130" />
@@ -130,7 +130,7 @@
 		<PackageReference Include="Microsoft.Maui.Controls.Compatibility" Version="10.0.130" />
 		<PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
 		<PackageReference Include="SkiaSharp.Extended.UI.Maui" Version="3.0.0" />
-		<PackageReference Include="Syncfusion.Maui.Scheduler" Version="35.2.12" />
+		<PackageReference Include="Syncfusion.Maui.Scheduler" Version="35.2.15" />
 	</ItemGroup>
 
 	<ItemGroup>
