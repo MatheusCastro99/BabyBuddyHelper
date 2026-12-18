@@ -300,7 +300,7 @@ Epic: Issue #92. Sub-phases run in order, one issue and one PR each.
 
 > 8.1 App identity (Issue #170):
 
-- The application ID (final before the first Play upload), the name, icon and splash, the Windows package identity matching the Partner Center reservation, and a versioning scheme
+- The application ID (final before the first Play upload), the name, icon and splash, the Windows publisher display name, and a versioning scheme (written in `docs/README.md` › Versioning). The Windows `Publisher` and Store identity name come from the Partner Center reservation and move to 8.6
 
 > 8.2 Privacy policy and store declarations (Issue #171):
 
@@ -316,12 +316,13 @@ Epic: Issue #92. Sub-phases run in order, one issue and one PR each.
 
 > 8.5 Signed Android pipeline and Google Play beta (Issue #173):
 
-- A tag builds a signed AAB; internal testing, then the closed test (currently 12 testers for 14 days for new personal accounts; recheck the rule)
+- A tag builds a signed AAB, with the versions computed from the tag (`docs/README.md` › Versioning); internal testing, then the closed test (currently 12 testers for 14 days for new personal accounts; recheck the rule)
 - Google Play is the only Android channel: no direct APK
 
 > 8.6 Windows release (Issue #178):
 
 - MSIX packaging (today `WindowsPackageType` is `None`), the Partner Center account, a Microsoft Store build and a signed GitHub download from the same tag, Store certification, and smoke and upgrade tests
+- The Windows `Publisher` (`CN=…`) and the Store identity name from the Partner Center reservation; `PublisherDisplayName` must match the Partner Center publisher name (`Matheus Castro`); and the Start-menu icon check (an unpackaged build has no tile)
 - The signing format and the certificate for the download are open on #178
 
 > 8.7 Store listings and v1.0 (Issue #174):

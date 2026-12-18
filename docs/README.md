@@ -314,6 +314,8 @@ GuardianAngel/
 │
 ├── tools/
 │   ├── GuardianAngel.DesignTime/
+│   ├── appicon/
+│   │   └── export.cjs
 │   └── cub/
 │       ├── generate_cub.py
 │       └── preview.html
@@ -383,6 +385,21 @@ This project follows modern software engineering practices:
 - Automated Dependency Updates via Dependabot
 - Dependency Injection
 - Interface-Based Service Design
+
+---
+
+## Versioning
+
+A release is tagged `vX.Y.Z` (SemVer), and both app versions are computed from the tag:
+
+| Setting | Value | Used by |
+| --- | --- | --- |
+| `ApplicationDisplayVersion` | `X.Y.Z` | the version name users see (Android `versionName`, the first three parts of the Windows package version) |
+| `ApplicationVersion` | `X*10000 + Y*100 + Z` (v1.2.3 gives 10203) | the Android `versionCode` |
+
+- The Android `versionCode` always goes up as long as the tags do, can be rebuilt from the tag and needs no stored state. Y and Z stay below 100, or two tags could share a code.
+- Windows: MAUI builds the package version as `X.Y.Z.<ApplicationVersion>`, and the Microsoft Store requires the 4th part to be 0. `GuardianAngel.csproj` therefore sets `ApplicationVersion` to 0 for the Windows target (`X.Y.Z.0`). The Windows build must not pass `-p:ApplicationVersion`: a global property overrides that condition.
+- `GuardianAngel.csproj` holds dev defaults computed by the same rule (`1.0.0` and `10000`). The release workflow (#173) passes the tag's values.
 
 ---
 
