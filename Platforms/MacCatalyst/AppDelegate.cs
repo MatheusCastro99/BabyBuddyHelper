@@ -1,6 +1,6 @@
 ﻿using Foundation;
 
-namespace BabyBuddyHelper.Platforms.MacCatalyst
+namespace GuardianAngel.Platforms.MacCatalyst
 {
     [Register("AppDelegate")]
     public class AppDelegate : MauiUIApplicationDelegate

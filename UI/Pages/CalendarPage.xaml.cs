@@ -1,13 +1,13 @@
-using BabyBuddyHelper.Core.Interfaces.Baby;
-using BabyBuddyHelper.Core.Interfaces.TaskList;
-using BabyBuddyHelper.Core.Models.TaskList;
-using BabyBuddyHelper.UI.Services;
+using GuardianAngel.Core.Interfaces.Baby;
+using GuardianAngel.Core.Interfaces.TaskList;
+using GuardianAngel.Core.Models.TaskList;
+using GuardianAngel.UI.Services;
 using Syncfusion.Maui.DataSource.Extensions;
 using Syncfusion.Maui.Scheduler;
 using System.Collections.ObjectModel;
 
 
-namespace BabyBuddyHelper.UI.Pages;
+namespace GuardianAngel.UI.Pages;
 
 public partial class CalendarPage : ContentPage
 {
@@ -62,8 +62,8 @@ public partial class CalendarPage : ContentPage
         RefreshSelectedBabyFilterLabel();
         ApplyPaletteColors();
 
-        Color? appointmentFill = GetPaletteColor("BabyBuddyAccent");
-        Color? appointmentText = GetPaletteColor("BabyBuddyText");
+        Color? appointmentFill = GetPaletteColor("GuardianAngelAccent");
+        Color? appointmentText = GetPaletteColor("GuardianAngelText");
 
         TaskList = _taskListService.GetAppointments(_selectedBabyFilterId).ToObservableCollection(); //Update TaskList with the latest appointments
 
@@ -97,7 +97,7 @@ public partial class CalendarPage : ContentPage
     //A missing key leaves Syncfusion's default.
     private void ApplyPaletteColors()
     {
-        if (GetPaletteColor("BabyBuddySurface") is Color headerFill)
+        if (GetPaletteColor("GuardianAngelSurface") is Color headerFill)
         {
             Calendar.HeaderView.Background = new SolidColorBrush(headerFill);
         }

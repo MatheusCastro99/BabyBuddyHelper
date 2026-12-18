@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             xmlns:controls="clr-namespace:BabyBuddyHelper.UI.Controls"
-             x:Class="BabyBuddyHelper.UI.Controls.CompanionView"
+             xmlns:controls="clr-namespace:GuardianAngel.UI.Controls"
+             x:Class="GuardianAngel.UI.Controls.CompanionView"
              x:Name="CompanionRoot">
 
-    <Border BackgroundColor="{DynamicResource BabyBuddySurface}" StrokeThickness="0" Padding="18">
+    <Border BackgroundColor="{DynamicResource GuardianAngelSurface}" StrokeThickness="0" Padding="18">
         <!--Cub on the left, the tip and the two buttons on the right. The buttons sit in their own row under the tip, beside Cub, and
             OnCardSizeChanged moves them to the full card width when a word of a button wouldn't fit beside Cub (large text), so a label never breaks mid-word-->
         <Grid x:Name="CardGrid"
@@ -18,7 +18,7 @@
             <Border x:Name="CubFrame"
                     Grid.Column="0"
                     Grid.RowSpan="2"
-                    BackgroundColor="{DynamicResource BabyBuddySecondary}"
+                    BackgroundColor="{DynamicResource GuardianAngelSecondary}"
                     StrokeThickness="0"
                     Padding="8"
                     WidthRequest="96"

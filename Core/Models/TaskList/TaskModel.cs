@@ -1,4 +1,4 @@
-﻿namespace BabyBuddyHelper.Core.Models.TaskList
+﻿namespace GuardianAngel.Core.Models.TaskList
 {
     public class TaskModel
     {

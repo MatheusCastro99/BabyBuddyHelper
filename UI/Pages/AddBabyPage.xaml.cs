@@ -1,10 +1,10 @@
-using BabyBuddyHelper.Core.Exceptions;
-using BabyBuddyHelper.Core.Interfaces.Baby;
-using BabyBuddyHelper.Core.Models.Baby;
-using BabyBuddyHelper.UI.Services;
+using GuardianAngel.Core.Exceptions;
+using GuardianAngel.Core.Interfaces.Baby;
+using GuardianAngel.Core.Models.Baby;
+using GuardianAngel.UI.Services;
 using System.Globalization;
 
-namespace BabyBuddyHelper.UI.Pages;
+namespace GuardianAngel.UI.Pages;
 
 public partial class AddBabyPage : ContentPage
 {

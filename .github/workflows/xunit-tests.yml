@@ -40,4 +40,4 @@ jobs:
       # The test project is plain net10.0 and compiles the Core/ sources directly, so no MAUI workload and no secrets
       # are needed. global.json selects Microsoft.Testing.Platform, which is why the project is passed with --project.
       - name: Test
-        run: dotnet test --project test/BabyBuddyHelper.Tests/BabyBuddyHelper.Tests.csproj -c ${{ matrix.configuration }}
+        run: dotnet test --project test/GuardianAngel.Tests/GuardianAngel.Tests.csproj -c ${{ matrix.configuration }}

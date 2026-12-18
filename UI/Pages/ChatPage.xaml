@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             xmlns:controls="clr-namespace:BabyBuddyHelper.UI.Controls"
-             x:Class="BabyBuddyHelper.UI.Pages.ChatPage"
+             xmlns:controls="clr-namespace:GuardianAngel.UI.Controls"
+             x:Class="GuardianAngel.UI.Pages.ChatPage"
              Title="Talk to Cub"
              Shell.TabBarIsVisible="{OnPlatform Default=False, WinUI=True}"
-             BackgroundColor="{DynamicResource BabyBuddyBackground}">
+             BackgroundColor="{DynamicResource GuardianAngelBackground}">
 
     <!--A pushed page hides the tab bar so nothing sits above the keyboard. Windows keeps its top tab row: it also holds the palette
         switch, and the keyboard problem does not arise there (#197)-->
@@ -21,7 +21,7 @@
                                 MaximumWidthRequest="520"
                                 Margin="48,0,0,0"
                                 Padding="16,12"
-                                BackgroundColor="{DynamicResource BabyBuddySecondary}"
+                                BackgroundColor="{DynamicResource GuardianAngelSecondary}"
                                 StrokeThickness="0"
                                 StrokeShape="RoundRectangle 18,18,18,6">
                             <Label Text="{Binding Text}"
@@ -40,7 +40,7 @@
                                 MaximumWidthRequest="520"
                                 Margin="0,0,48,0"
                                 Padding="16,12"
-                                BackgroundColor="{DynamicResource BabyBuddySurface}"
+                                BackgroundColor="{DynamicResource GuardianAngelSurface}"
                                 StrokeThickness="0"
                                 StrokeShape="RoundRectangle 18,18,6,18">
                             <Label Text="{Binding Text}"
@@ -84,12 +84,12 @@
         <Grid x:Name="PageGrid" RowDefinitions="Auto,*" RowSpacing="18" Padding="20" SafeAreaEdges="None" MaximumWidthRequest="760" SizeChanged="OnPageSizeChanged">
 
             <!--Cub and the settings gear. Cub stays still here: the chat is a calm place, and the wave belongs to MainPage-->
-            <Border BackgroundColor="{DynamicResource BabyBuddySurface}" StrokeThickness="0" Padding="14">
+            <Border BackgroundColor="{DynamicResource GuardianAngelSurface}" StrokeThickness="0" Padding="14">
                 <!--One row normally. When the heading's picker can't fit beside Cub and the gear (large text), the heading takes a second row
                     across the whole card (LayOutCubHeading)-->
                 <Grid x:Name="CubCardGrid" ColumnDefinitions="Auto,*,Auto" RowDefinitions="Auto,Auto" ColumnSpacing="14" SizeChanged="OnCubCardSizeChanged">
                     <Border x:Name="CubIconFrame"
-                            BackgroundColor="{DynamicResource BabyBuddySecondary}"
+                            BackgroundColor="{DynamicResource GuardianAngelSecondary}"
                             StrokeThickness="0"
                             Padding="4"
                             WidthRequest="64"
@@ -124,13 +124,13 @@
                                 IsVisible="False"
                                 HorizontalOptions="Start"
                                 VerticalOptions="Center"
-                                BackgroundColor="{DynamicResource BabyBuddySurfaceAlt}"
-                                Stroke="{DynamicResource BabyBuddyBorder}"
+                                BackgroundColor="{DynamicResource GuardianAngelSurfaceAlt}"
+                                Stroke="{DynamicResource GuardianAngelBorder}"
                                 StrokeShape="RoundRectangle 12"
                                 Padding="10,8">
                             <Picker x:Name="BabyPicker"
                                     BackgroundColor="Transparent"
-                                    TextColor="{DynamicResource BabyBuddyText}"
+                                    TextColor="{DynamicResource GuardianAngelText}"
                                     MinimumHeightRequest="48"
                                     SemanticProperties.Hint="Which baby Cub can know about"
                                     SelectedIndexChanged="OnBabyPickerSelectedIndexChanged" />
@@ -161,7 +161,7 @@
                     Grid.Row="1"
                     IsVisible="False"
                     VerticalOptions="Start"
-                    BackgroundColor="{DynamicResource BabyBuddySurface}"
+                    BackgroundColor="{DynamicResource GuardianAngelSurface}"
                     StrokeThickness="0"
                     Padding="20">
                 <VerticalStackLayout Spacing="12">
@@ -192,7 +192,7 @@
                 </CollectionView>
 
                 <!--The message box grows with the text up to a few lines, then scrolls inside itself-->
-                <Border Grid.Row="1" BackgroundColor="{DynamicResource BabyBuddySurface}" StrokeShape="RoundRectangle 22" Padding="12,6,6,6">
+                <Border Grid.Row="1" BackgroundColor="{DynamicResource GuardianAngelSurface}" StrokeShape="RoundRectangle 22" Padding="12,6,6,6">
                     <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
                         <Editor x:Name="MessageEditor"
                                 Placeholder="Write to Cub"

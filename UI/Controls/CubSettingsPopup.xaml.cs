@@ -1,11 +1,11 @@
-using BabyBuddyHelper.Core.Exceptions;
-using BabyBuddyHelper.Core.Interfaces.Cub;
-using BabyBuddyHelper.Core.Interfaces;
-using BabyBuddyHelper.Core.Models.Cub;
-using BabyBuddyHelper.UI.Services;
+using GuardianAngel.Core.Exceptions;
+using GuardianAngel.Core.Interfaces.Cub;
+using GuardianAngel.Core.Interfaces;
+using GuardianAngel.Core.Models.Cub;
+using GuardianAngel.UI.Services;
 using CommunityToolkit.Maui.Views;
 
-namespace BabyBuddyHelper.UI.Controls
+namespace GuardianAngel.UI.Controls
 {
     /// <summary>
     /// Cub's settings, opened from the gear on the chat. The user enters, replaces or removes their own

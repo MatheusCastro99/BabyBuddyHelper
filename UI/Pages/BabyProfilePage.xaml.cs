@@ -1,11 +1,11 @@
-using BabyBuddyHelper.Core.Exceptions;
-using BabyBuddyHelper.Core.Interfaces.Baby;
-using BabyBuddyHelper.Core.Interfaces.Vaccine;
-using BabyBuddyHelper.Core.Models.Baby;
-using BabyBuddyHelper.Core.Models.Vaccine;
-using BabyBuddyHelper.UI.Services;
+using GuardianAngel.Core.Exceptions;
+using GuardianAngel.Core.Interfaces.Baby;
+using GuardianAngel.Core.Interfaces.Vaccine;
+using GuardianAngel.Core.Models.Baby;
+using GuardianAngel.Core.Models.Vaccine;
+using GuardianAngel.UI.Services;
 
-namespace BabyBuddyHelper.UI.Pages;
+namespace GuardianAngel.UI.Pages;
 
 //Read-only view of one baby, and the entry point for editing and deleting it. AddBabyPage stays the only editor (ADR-004).
 public partial class BabyProfilePage : ContentPage

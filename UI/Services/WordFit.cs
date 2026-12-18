@@ -1,6 +1,6 @@
 using System.Runtime.CompilerServices;
 
-namespace BabyBuddyHelper.UI.Services;
+namespace GuardianAngel.UI.Services;
 
 //For rows that move something aside when a word of their text wouldn't fit: a label that wraps only breaks between words, so a word
 //wider than its column breaks mid-word. This measures the widest word of a label or a button, at its own font, so the row can decide

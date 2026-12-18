@@ -1,10 +1,10 @@
-using BabyBuddyHelper.Core.Models.Baby;
-using BabyBuddyHelper.Core.Models.TaskList;
-using BabyBuddyHelper.Core.Models.Vaccine;
+using GuardianAngel.Core.Models.Baby;
+using GuardianAngel.Core.Models.TaskList;
+using GuardianAngel.Core.Models.Vaccine;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 
-namespace BabyBuddyHelper.Core.Persistence
+namespace GuardianAngel.Core.Persistence
 {
     //EF Core SQLite context. Only EfTrackerDbService uses it, through IDbContextFactory (one short-lived context per operation).
     public class TrackerContext : DbContext

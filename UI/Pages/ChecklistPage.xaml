@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             xmlns:local="clr-namespace:BabyBuddyHelper.UI.Pages"
-             xmlns:converters="clr-namespace:BabyBuddyHelper.UI.Converters"
-             xmlns:controls="clr-namespace:BabyBuddyHelper.UI.Controls"
+             xmlns:local="clr-namespace:GuardianAngel.UI.Pages"
+             xmlns:converters="clr-namespace:GuardianAngel.UI.Converters"
+             xmlns:controls="clr-namespace:GuardianAngel.UI.Controls"
              xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
-             x:Class="BabyBuddyHelper.UI.Pages.ChecklistPage"
+             x:Class="GuardianAngel.UI.Pages.ChecklistPage"
              x:Name="ChecklistRoot"
              Title="Checklist"
-             BackgroundColor="{DynamicResource BabyBuddyBackground}">
+             BackgroundColor="{DynamicResource GuardianAngelBackground}">
 
     <ContentPage.Resources>
         <ResourceDictionary>
@@ -28,7 +28,7 @@
                         <Label Text="Small steps, steady care." Style="{StaticResource BodyText}" HorizontalTextAlignment="Center" />
                     </VerticalStackLayout>
 
-                    <Border Padding="14,10" StrokeThickness="0" BackgroundColor="{DynamicResource BabyBuddySurface}" MaximumWidthRequest="650">
+                    <Border Padding="14,10" StrokeThickness="0" BackgroundColor="{DynamicResource GuardianAngelSurface}" MaximumWidthRequest="650">
                         <!--A wrapping row, not three columns: at 448 dp the star columns were narrower than the first switch, which then drew over the next label. Each item keeps its natural width and the row wraps below that-->
                         <FlexLayout Wrap="Wrap" JustifyContent="SpaceBetween" AlignItems="Center">
                             <HorizontalStackLayout Margin="0,0,12,0" Spacing="8" VerticalOptions="Center">
@@ -49,7 +49,7 @@
                                             HeightRequest="20"
                                             StrokeThickness="0"
                                             StrokeShape="RoundRectangle 10"
-                                            BackgroundColor="{DynamicResource BabyBuddyBorder}"
+                                            BackgroundColor="{DynamicResource GuardianAngelBorder}"
                                             HorizontalOptions="Center"
                                             VerticalOptions="Center" />
 
@@ -58,7 +58,7 @@
                                             HeightRequest="20"
                                             StrokeThickness="0"
                                             StrokeShape="RoundRectangle 10"
-                                            BackgroundColor="{DynamicResource BabyBuddyPrimary}"
+                                            BackgroundColor="{DynamicResource GuardianAngelPrimary}"
                                             IsVisible="{Binding Source={x:Reference PendingFirstSwitch}, Path=IsToggled}"
                                             HorizontalOptions="Center"
                                             VerticalOptions="Center" />
@@ -70,7 +70,7 @@
                                             WidthRequest="48"
                                             HeightRequest="28"
                                             StrokeThickness="2"
-                                            Stroke="{DynamicResource BabyBuddyText}"
+                                            Stroke="{DynamicResource GuardianAngelText}"
                                             StrokeShape="RoundRectangle 14"
                                             BackgroundColor="Transparent"
                                             HorizontalOptions="Center"
@@ -79,7 +79,7 @@
                                     <Ellipse InputTransparent="True"
                                              WidthRequest="14"
                                              HeightRequest="14"
-                                             Fill="{DynamicResource BabyBuddyText}"
+                                             Fill="{DynamicResource GuardianAngelText}"
                                              HorizontalOptions="Center"
                                              VerticalOptions="Center"
                                              TranslationX="-8">
@@ -110,7 +110,7 @@
                                             HeightRequest="20"
                                             StrokeThickness="0"
                                             StrokeShape="RoundRectangle 10"
-                                            BackgroundColor="{DynamicResource BabyBuddyBorder}"
+                                            BackgroundColor="{DynamicResource GuardianAngelBorder}"
                                             HorizontalOptions="Center"
                                             VerticalOptions="Center" />
 
@@ -119,7 +119,7 @@
                                             HeightRequest="20"
                                             StrokeThickness="0"
                                             StrokeShape="RoundRectangle 10"
-                                            BackgroundColor="{DynamicResource BabyBuddyPrimary}"
+                                            BackgroundColor="{DynamicResource GuardianAngelPrimary}"
                                             IsVisible="{Binding Source={x:Reference DateOrderSwitch}, Path=IsToggled}"
                                             HorizontalOptions="Center"
                                             VerticalOptions="Center" />
@@ -131,7 +131,7 @@
                                             WidthRequest="48"
                                             HeightRequest="28"
                                             StrokeThickness="2"
-                                            Stroke="{DynamicResource BabyBuddyText}"
+                                            Stroke="{DynamicResource GuardianAngelText}"
                                             StrokeShape="RoundRectangle 14"
                                             BackgroundColor="Transparent"
                                             HorizontalOptions="Center"
@@ -140,7 +140,7 @@
                                     <Ellipse InputTransparent="True"
                                              WidthRequest="14"
                                              HeightRequest="14"
-                                             Fill="{DynamicResource BabyBuddyText}"
+                                             Fill="{DynamicResource GuardianAngelText}"
                                              HorizontalOptions="Center"
                                              VerticalOptions="Center"
                                              TranslationX="-8">
@@ -166,7 +166,7 @@
             <CollectionView.ItemTemplate>
                 <DataTemplate>
                     <Grid>
-                        <Border Padding="16" Margin="0,5" BackgroundColor="{DynamicResource BabyBuddySurface}" StrokeThickness="0" StrokeShape="RoundRectangle 22">
+                        <Border Padding="16" Margin="0,5" BackgroundColor="{DynamicResource GuardianAngelSurface}" StrokeThickness="0" StrokeShape="RoundRectangle 22">
                             <StackLayout Spacing="10">
                                 <!--One grid of three columns by three rows, always: the text, the done box, the edit and delete buttons and the priority chip each sit in their own cell, and LayOutTaskRow only moves them.
                                     Wide card: text | done box | edit and delete, with the chip on row 2. Narrow card (a phone): text | done box on row 0, the chip on the left of row 2 with edit and delete on its right, so the text keeps room.
@@ -219,7 +219,7 @@
                                                      CommandParameter="{Binding .}" />
                                     </Grid>
 
-                                    <Border Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="3" Margin="0,10,0,0" VerticalOptions="Center" Padding="8,6" StrokeThickness="0" BackgroundColor="{DynamicResource BabyBuddySecondary}" HorizontalOptions="Start">
+                                    <Border Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="3" Margin="0,10,0,0" VerticalOptions="Center" Padding="8,6" StrokeThickness="0" BackgroundColor="{DynamicResource GuardianAngelSecondary}" HorizontalOptions="Start">
                                         <Label Text="{Binding TaskPriority, StringFormat='Priority {0}'}" Style="{StaticResource CaptionText}" />
                                     </Border>
                                 </Grid>
@@ -227,9 +227,9 @@
                                 <!--Date, time and location; wraps onto the next line when the location is long or the text is large-->
                                 <FlexLayout Wrap="Wrap" Direction="Row" AlignItems="Center" Margin="0,2,0,0" IsVisible="{Binding ., Converter={StaticResource IsAppointmentModelConverter}}">
                                     <Label Text="{Binding AppointmentDate, StringFormat='{0:d}'}" Style="{StaticResource CaptionText}" Margin="0,0,8,0" />
-                                    <BoxView IsVisible="{Binding ., Converter={StaticResource IsAppointmentModelConverter}}" WidthRequest="1" HeightRequest="12" BackgroundColor="{DynamicResource BabyBuddyBorder}" Margin="0,0,8,0" />
+                                    <BoxView IsVisible="{Binding ., Converter={StaticResource IsAppointmentModelConverter}}" WidthRequest="1" HeightRequest="12" BackgroundColor="{DynamicResource GuardianAngelBorder}" Margin="0,0,8,0" />
                                     <Label Text="{Binding AppointmentStartTime, StringFormat='{0:hh\:mm}'}" Style="{StaticResource CaptionText}" Margin="0,0,8,0" />
-                                    <BoxView IsVisible="{Binding AppointmentLocation, Converter={StaticResource HasTextConverter}, FallbackValue=False}" WidthRequest="1" HeightRequest="12" BackgroundColor="{DynamicResource BabyBuddyBorder}" Margin="0,0,8,0" />
+                                    <BoxView IsVisible="{Binding AppointmentLocation, Converter={StaticResource HasTextConverter}, FallbackValue=False}" WidthRequest="1" HeightRequest="12" BackgroundColor="{DynamicResource GuardianAngelBorder}" Margin="0,0,8,0" />
                                     <Label Text="{Binding AppointmentLocation}" Style="{StaticResource CaptionText}" />
                                 </FlexLayout>
                             </StackLayout>

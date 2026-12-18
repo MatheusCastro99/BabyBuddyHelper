@@ -1,16 +1,16 @@
-﻿using BabyBuddyHelper.Core.Interfaces.Baby;
-using BabyBuddyHelper.Core.Interfaces.Cub;
-using BabyBuddyHelper.Core.Interfaces.TaskList;
-using BabyBuddyHelper.Core.Interfaces.Vaccine;
-using BabyBuddyHelper.Core.Interfaces;
-using BabyBuddyHelper.Core.Models.Baby;
-using BabyBuddyHelper.Core.Models.Vaccine;
-using BabyBuddyHelper.Core.Services.Cub;
-using BabyBuddyHelper.UI.Services;
+﻿using GuardianAngel.Core.Interfaces.Baby;
+using GuardianAngel.Core.Interfaces.Cub;
+using GuardianAngel.Core.Interfaces.TaskList;
+using GuardianAngel.Core.Interfaces.Vaccine;
+using GuardianAngel.Core.Interfaces;
+using GuardianAngel.Core.Models.Baby;
+using GuardianAngel.Core.Models.Vaccine;
+using GuardianAngel.Core.Services.Cub;
+using GuardianAngel.UI.Services;
 using System.Collections.ObjectModel;
 using System.Globalization;
 
-namespace BabyBuddyHelper.UI.Pages
+namespace GuardianAngel.UI.Pages
 {
     public partial class MainPage : ContentPage
     {

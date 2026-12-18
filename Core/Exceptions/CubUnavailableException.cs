@@ -1,4 +1,4 @@
-namespace BabyBuddyHelper.Core.Exceptions
+namespace GuardianAngel.Core.Exceptions
 {
     //The one exception ICubChatClient throws when Cub can't answer: no key, no network, a timeout, or the provider refusing
     //the call (ADR-017). The original exception, when there is one, is kept as InnerException.

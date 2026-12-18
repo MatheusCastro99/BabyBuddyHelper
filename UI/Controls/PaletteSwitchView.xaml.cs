@@ -1,6 +1,6 @@
-using BabyBuddyHelper.UI.Services;
+using GuardianAngel.UI.Services;
 
-namespace BabyBuddyHelper.UI.Controls
+namespace GuardianAngel.UI.Controls
 {
     /// <summary>
     /// Switches the app between the boy and girl palettes (off = boy, on = girl). On Windows it sits on the Shell

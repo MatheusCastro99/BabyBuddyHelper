@@ -5,22 +5,22 @@
     xmlns:toolkit="http://schemas.microsoft.com/dotnet/2026/maui/toolkit">
 
     <Style TargetType="ActivityIndicator">
-        <Setter Property="Color" Value="{DynamicResource BabyBuddyPrimary}" />
+        <Setter Property="Color" Value="{DynamicResource GuardianAngelPrimary}" />
     </Style>
 
     <Style TargetType="IndicatorView">
         <Setter Property="IndicatorColor" Value="{StaticResource Gray200}"/>
-        <Setter Property="SelectedIndicatorColor" Value="{DynamicResource BabyBuddyPrimary}"/>
+        <Setter Property="SelectedIndicatorColor" Value="{DynamicResource GuardianAngelPrimary}"/>
     </Style>
 
     <Style TargetType="Border">
-        <Setter Property="Stroke" Value="{DynamicResource BabyBuddyBorder}" />
+        <Setter Property="Stroke" Value="{DynamicResource GuardianAngelBorder}" />
         <Setter Property="StrokeShape" Value="RoundRectangle 24"/>
         <Setter Property="StrokeThickness" Value="1"/>
     </Style>
 
     <Style TargetType="BoxView">
-        <Setter Property="BackgroundColor" Value="{DynamicResource BabyBuddyPrimary}" />
+        <Setter Property="BackgroundColor" Value="{DynamicResource GuardianAngelPrimary}" />
     </Style>
 
     <!--Buttons fill with PrimaryDark, not the soft primary: white text needs the firmer tone to reach 4.5:1 (#93)-->
@@ -58,9 +58,9 @@
     </Style>
 
     <Style x:Key="SecondaryAction" TargetType="Button">
-        <Setter Property="BackgroundColor" Value="{DynamicResource BabyBuddySurfaceAlt}"/>
-        <Setter Property="TextColor" Value="{DynamicResource BabyBuddyText}"/>
-        <Setter Property="BorderColor" Value="{DynamicResource BabyBuddyBorder}"/>
+        <Setter Property="BackgroundColor" Value="{DynamicResource GuardianAngelSurfaceAlt}"/>
+        <Setter Property="TextColor" Value="{DynamicResource GuardianAngelText}"/>
+        <Setter Property="BorderColor" Value="{DynamicResource GuardianAngelBorder}"/>
         <Setter Property="BorderWidth" Value="1"/>
         <Setter Property="CornerRadius" Value="18"/>
         <Setter Property="Padding" Value="18,12"/>
@@ -69,7 +69,7 @@
     <!--A gentle "due" tag for vaccines (dashboard baby card, profile vaccine row). Soft blue, never alarm styling (#81).
         The text uses PrimaryDarkText (8.2:1 on Warm) because the muted caption color is too faint there (4.3:1)-->
     <Style x:Key="DueTag" TargetType="Border">
-        <Setter Property="BackgroundColor" Value="{DynamicResource BabyBuddyWarm}"/>
+        <Setter Property="BackgroundColor" Value="{DynamicResource GuardianAngelWarm}"/>
         <Setter Property="StrokeThickness" Value="0"/>
         <Setter Property="StrokeShape" Value="RoundRectangle 10"/>
         <Setter Property="Padding" Value="8,2"/>
@@ -83,9 +83,9 @@
 
     <!--The minus and plus buttons of a number counter (e.g. dose counts). 48x48 keeps the touch target accessible; dimmed at the limit-->
     <Style x:Key="CounterButton" TargetType="Button">
-        <Setter Property="BackgroundColor" Value="{DynamicResource BabyBuddySurface}"/>
-        <Setter Property="TextColor" Value="{DynamicResource BabyBuddyText}"/>
-        <Setter Property="BorderColor" Value="{DynamicResource BabyBuddyBorder}"/>
+        <Setter Property="BackgroundColor" Value="{DynamicResource GuardianAngelSurface}"/>
+        <Setter Property="TextColor" Value="{DynamicResource GuardianAngelText}"/>
+        <Setter Property="BorderColor" Value="{DynamicResource GuardianAngelBorder}"/>
         <Setter Property="BorderWidth" Value="1"/>
         <Setter Property="CornerRadius" Value="12"/>
         <Setter Property="FontSize" Value="18"/>
@@ -109,7 +109,7 @@
     </Style>
 
     <Style TargetType="CheckBox">
-        <Setter Property="Color" Value="{DynamicResource BabyBuddyPrimary}" />
+        <Setter Property="Color" Value="{DynamicResource GuardianAngelPrimary}" />
         <Setter Property="MinimumHeightRequest" Value="48"/>
         <Setter Property="MinimumWidthRequest" Value="48"/>
         <Setter Property="Opacity" Value="1"/>
@@ -125,21 +125,21 @@
     </Style>
 
     <Style TargetType="Editor">
-        <Setter Property="TextColor" Value="{DynamicResource BabyBuddyText}" />
-        <Setter Property="BackgroundColor" Value="{DynamicResource BabyBuddySurface}" />
+        <Setter Property="TextColor" Value="{DynamicResource GuardianAngelText}" />
+        <Setter Property="BackgroundColor" Value="{DynamicResource GuardianAngelSurface}" />
         <Setter Property="FontFamily" Value="OpenSansRegular"/>
         <Setter Property="FontSize" Value="14" />
-        <Setter Property="PlaceholderColor" Value="{DynamicResource BabyBuddyMuted}" />
+        <Setter Property="PlaceholderColor" Value="{DynamicResource GuardianAngelMuted}" />
         <Setter Property="MinimumHeightRequest" Value="48"/>
         <Setter Property="MinimumWidthRequest" Value="48"/>
     </Style>
 
     <Style TargetType="Entry">
-        <Setter Property="TextColor" Value="{DynamicResource BabyBuddyText}" />
-        <Setter Property="BackgroundColor" Value="{DynamicResource BabyBuddySurface}" />
+        <Setter Property="TextColor" Value="{DynamicResource GuardianAngelText}" />
+        <Setter Property="BackgroundColor" Value="{DynamicResource GuardianAngelSurface}" />
         <Setter Property="FontFamily" Value="OpenSansRegular"/>
         <Setter Property="FontSize" Value="14" />
-        <Setter Property="PlaceholderColor" Value="{DynamicResource BabyBuddyMuted}" />
+        <Setter Property="PlaceholderColor" Value="{DynamicResource GuardianAngelMuted}" />
         <Setter Property="MinimumHeightRequest" Value="48"/>
         <Setter Property="MinimumWidthRequest" Value="48"/>
     </Style>
@@ -154,7 +154,7 @@
     </Style>
 
     <Style TargetType="Label">
-        <Setter Property="TextColor" Value="{DynamicResource BabyBuddyText}" />
+        <Setter Property="TextColor" Value="{DynamicResource GuardianAngelText}" />
         <Setter Property="BackgroundColor" Value="Transparent" />
         <Setter Property="FontFamily" Value="OpenSansRegular" />
         <Setter Property="FontSize" Value="14" />
@@ -164,7 +164,7 @@
         borrows the look (a tile, a field name, a value) sets HeadingLevel="None" (#177)-->
     <Style x:Key="PageTitle" TargetType="Label">
         <Setter Property="SemanticProperties.HeadingLevel" Value="Level1" />
-        <Setter Property="TextColor" Value="{DynamicResource BabyBuddyText}" />
+        <Setter Property="TextColor" Value="{DynamicResource GuardianAngelText}" />
         <Setter Property="FontSize" Value="28" />
         <Setter Property="FontAttributes" Value="Bold" />
         <Setter Property="LineBreakMode" Value="WordWrap" />
@@ -172,30 +172,30 @@
 
     <Style x:Key="SectionTitle" TargetType="Label">
         <Setter Property="SemanticProperties.HeadingLevel" Value="Level2" />
-        <Setter Property="TextColor" Value="{DynamicResource BabyBuddyText}" />
+        <Setter Property="TextColor" Value="{DynamicResource GuardianAngelText}" />
         <Setter Property="FontSize" Value="18" />
         <Setter Property="FontAttributes" Value="Bold" />
     </Style>
 
     <!--Title of one item inside a section (e.g. a vaccine), one step below SectionTitle-->
     <Style x:Key="ItemTitle" TargetType="Label">
-        <Setter Property="TextColor" Value="{DynamicResource BabyBuddyText}" />
+        <Setter Property="TextColor" Value="{DynamicResource GuardianAngelText}" />
         <Setter Property="FontSize" Value="16" />
         <Setter Property="FontAttributes" Value="Bold" />
     </Style>
 
     <Style x:Key="BodyText" TargetType="Label">
-        <Setter Property="TextColor" Value="{DynamicResource BabyBuddyMuted}" />
+        <Setter Property="TextColor" Value="{DynamicResource GuardianAngelMuted}" />
         <Setter Property="FontSize" Value="14" />
     </Style>
 
     <Style x:Key="CaptionText" TargetType="Label">
-        <Setter Property="TextColor" Value="{DynamicResource BabyBuddyMuted}" />
+        <Setter Property="TextColor" Value="{DynamicResource GuardianAngelMuted}" />
         <Setter Property="FontSize" Value="12" />
     </Style>
 
     <Style TargetType="Label" x:Key="Headline">
-        <Setter Property="TextColor" Value="{DynamicResource BabyBuddyText}" />
+        <Setter Property="TextColor" Value="{DynamicResource GuardianAngelText}" />
         <Setter Property="FontSize" Value="30" />
         <Setter Property="FontAttributes" Value="Bold" />
         <Setter Property="HorizontalOptions" Value="Center" />
@@ -203,7 +203,7 @@
     </Style>
 
     <Style TargetType="Label" x:Key="SubHeadline">
-        <Setter Property="TextColor" Value="{DynamicResource BabyBuddyMuted}" />
+        <Setter Property="TextColor" Value="{DynamicResource GuardianAngelMuted}" />
         <Setter Property="FontSize" Value="18" />
         <Setter Property="HorizontalOptions" Value="Center" />
         <Setter Property="HorizontalTextAlignment" Value="Center" />
@@ -212,7 +212,7 @@
     <Style TargetType="Picker">
         <Setter Property="TextColor" Value="{StaticResource Gray900}" />
         <Setter Property="TitleColor" Value="{StaticResource Gray900}" />
-        <Setter Property="BackgroundColor" Value="{DynamicResource BabyBuddySurface}" />
+        <Setter Property="BackgroundColor" Value="{DynamicResource GuardianAngelSurface}" />
         <Setter Property="FontFamily" Value="OpenSansRegular"/>
         <Setter Property="FontSize" Value="14" />
         <Setter Property="MinimumHeightRequest" Value="48"/>
@@ -220,15 +220,15 @@
     </Style>
 
     <Style TargetType="ProgressBar">
-        <Setter Property="ProgressColor" Value="{DynamicResource BabyBuddyPrimary}" />
+        <Setter Property="ProgressColor" Value="{DynamicResource GuardianAngelPrimary}" />
     </Style>
 
     <!--Drawn by the app, so the circle follows the palette instead of the system accent (Windows) or the template purple
-        (Android) (#97). Picked: a PrimaryDark ring and dot; not picked: a BabyBuddyMuted ring (both over 3:1 on the surface).
+        (Android) (#97). Picked: a PrimaryDark ring and dot; not picked: a GuardianAngelMuted ring (both over 3:1 on the surface).
         The dot, not only the color, shows which one is picked. Each Stroke is set by the states only, never also as a base value-->
     <Style TargetType="RadioButton">
         <Setter Property="BackgroundColor" Value="Transparent"/>
-        <Setter Property="TextColor" Value="{DynamicResource BabyBuddyText}" />
+        <Setter Property="TextColor" Value="{DynamicResource GuardianAngelText}" />
         <Setter Property="FontFamily" Value="OpenSansRegular"/>
         <Setter Property="FontSize" Value="14"/>
         <Setter Property="MinimumHeightRequest" Value="48"/>
@@ -247,7 +247,7 @@
                                 </VisualState>
                                 <VisualState x:Name="Unchecked">
                                     <VisualState.Setters>
-                                        <Setter TargetName="RadioRing" Property="Ellipse.Stroke" Value="{DynamicResource BabyBuddyMuted}"/>
+                                        <Setter TargetName="RadioRing" Property="Ellipse.Stroke" Value="{DynamicResource GuardianAngelMuted}"/>
                                         <Setter TargetName="RadioDot" Property="Ellipse.Opacity" Value="0"/>
                                     </VisualState.Setters>
                                 </VisualState>
@@ -266,48 +266,48 @@
     </Style>
 
     <Style TargetType="RefreshView">
-        <Setter Property="RefreshColor" Value="{DynamicResource BabyBuddyPrimary}" />
+        <Setter Property="RefreshColor" Value="{DynamicResource GuardianAngelPrimary}" />
     </Style>
 
     <Style TargetType="Page" ApplyToDerivedTypes="True">
         <Setter Property="Padding" Value="0"/>
-        <Setter Property="BackgroundColor" Value="{DynamicResource BabyBuddyBackground}" />
+        <Setter Property="BackgroundColor" Value="{DynamicResource GuardianAngelBackground}" />
     </Style>
 
     <Style TargetType="Shell" ApplyToDerivedTypes="True">
-        <Setter Property="Shell.BackgroundColor" Value="{DynamicResource BabyBuddyBackground}" />
-        <Setter Property="Shell.ForegroundColor" Value="{DynamicResource BabyBuddyText}" />
-        <Setter Property="Shell.TitleColor" Value="{DynamicResource BabyBuddyText}" />
+        <Setter Property="Shell.BackgroundColor" Value="{DynamicResource GuardianAngelBackground}" />
+        <Setter Property="Shell.ForegroundColor" Value="{DynamicResource GuardianAngelText}" />
+        <Setter Property="Shell.TitleColor" Value="{DynamicResource GuardianAngelText}" />
         <Setter Property="Shell.DisabledColor" Value="{StaticResource Gray200}" />
         <Setter Property="Shell.UnselectedColor" Value="{StaticResource Gray400}" />
         <Setter Property="Shell.NavBarHasShadow" Value="True" />
-        <Setter Property="Shell.TabBarBackgroundColor" Value="{DynamicResource BabyBuddySurface}" />
-        <Setter Property="Shell.TabBarForegroundColor" Value="{DynamicResource BabyBuddyPrimary}" />
-        <Setter Property="Shell.TabBarTitleColor" Value="{DynamicResource BabyBuddyText}" />
-        <Setter Property="Shell.TabBarUnselectedColor" Value="{DynamicResource BabyBuddyMuted}" />
+        <Setter Property="Shell.TabBarBackgroundColor" Value="{DynamicResource GuardianAngelSurface}" />
+        <Setter Property="Shell.TabBarForegroundColor" Value="{DynamicResource GuardianAngelPrimary}" />
+        <Setter Property="Shell.TabBarTitleColor" Value="{DynamicResource GuardianAngelText}" />
+        <Setter Property="Shell.TabBarUnselectedColor" Value="{DynamicResource GuardianAngelMuted}" />
     </Style>
 
     <Style TargetType="NavigationPage">
-        <Setter Property="BarBackgroundColor" Value="{DynamicResource BabyBuddySurface}" />
-        <Setter Property="BarTextColor" Value="{DynamicResource BabyBuddyText}" />
-        <Setter Property="IconColor" Value="{DynamicResource BabyBuddyPrimary}" />
+        <Setter Property="BarBackgroundColor" Value="{DynamicResource GuardianAngelSurface}" />
+        <Setter Property="BarTextColor" Value="{DynamicResource GuardianAngelText}" />
+        <Setter Property="IconColor" Value="{DynamicResource GuardianAngelPrimary}" />
     </Style>
 
     <Style TargetType="TabbedPage">
-        <Setter Property="BarBackgroundColor" Value="{DynamicResource BabyBuddySurface}" />
-        <Setter Property="BarTextColor" Value="{DynamicResource BabyBuddyText}" />
+        <Setter Property="BarBackgroundColor" Value="{DynamicResource GuardianAngelSurface}" />
+        <Setter Property="BarTextColor" Value="{DynamicResource GuardianAngelText}" />
         <Setter Property="UnselectedTabColor" Value="{StaticResource Gray400}" />
-        <Setter Property="SelectedTabColor" Value="{DynamicResource BabyBuddyPrimary}" />
+        <Setter Property="SelectedTabColor" Value="{DynamicResource GuardianAngelPrimary}" />
     </Style>
 
     <Style TargetType="Path">
-        <Setter Property="Fill" Value="{DynamicResource BabyBuddyPrimary}"/>
+        <Setter Property="Fill" Value="{DynamicResource GuardianAngelPrimary}"/>
         <Setter Property="Aspect" Value="Uniform"/>
     </Style>
 
     <Style TargetType="Switch">
-        <Setter Property="OnColor" Value="{DynamicResource BabyBuddyPrimary}" />
-        <Setter Property="OffColor" Value="{DynamicResource BabyBuddyBorder}" />
+        <Setter Property="OnColor" Value="{DynamicResource GuardianAngelPrimary}" />
+        <Setter Property="OffColor" Value="{DynamicResource GuardianAngelBorder}" />
         <Setter Property="ThumbColor" Value="{StaticResource White}" />
         <Setter Property="Opacity" Value="1" />
     </Style>

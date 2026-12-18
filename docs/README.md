@@ -1,22 +1,22 @@
-# BabyBuddyHelper
+# GuardianAngel
 
-[![Build Validation](https://github.com/MatheusCastro99/BabyBuddyHelper/actions/workflows/build.yml/badge.svg)](https://github.com/MatheusCastro99/BabyBuddyHelper/actions/workflows/build.yml)
-[![xUnit Test Validation](https://github.com/MatheusCastro99/BabyBuddyHelper/actions/workflows/xunit-tests.yml/badge.svg)](https://github.com/MatheusCastro99/BabyBuddyHelper/actions/workflows/xunit-tests.yml)
-[![CodeQL](https://github.com/MatheusCastro99/BabyBuddyHelper/actions/workflows/github-code-scanning/codeql/badge.svg)](https://github.com/MatheusCastro99/BabyBuddyHelper/security/code-scanning)
+[![Build Validation](https://github.com/MatheusCastro99/GuardianAngel/actions/workflows/build.yml/badge.svg)](https://github.com/MatheusCastro99/GuardianAngel/actions/workflows/build.yml)
+[![xUnit Test Validation](https://github.com/MatheusCastro99/GuardianAngel/actions/workflows/xunit-tests.yml/badge.svg)](https://github.com/MatheusCastro99/GuardianAngel/actions/workflows/xunit-tests.yml)
+[![CodeQL](https://github.com/MatheusCastro99/GuardianAngel/actions/workflows/github-code-scanning/codeql/badge.svg)](https://github.com/MatheusCastro99/GuardianAngel/security/code-scanning)
 ![Dependabot](https://img.shields.io/badge/Dependabot-Enabled-brightgreen)
 
-[![Status](https://img.shields.io/badge/Status-Active%20Development-orange)](https://github.com/MatheusCastro99/BabyBuddyHelper)
+[![Status](https://img.shields.io/badge/Status-Active%20Development-orange)](https://github.com/MatheusCastro99/GuardianAngel)
 
 [![.NET](https://img.shields.io/badge/.NET%20MAUI-Cross--Platform-blue)](https://learn.microsoft.com/dotnet/maui/)
 [![Platforms](https://img.shields.io/badge/Platforms-Windows%20%7C%20Android%20(iOS%20%26%20macOS%20in%20v1.1)-success)](https://learn.microsoft.com/dotnet/maui/)
 
-BabyBuddyHelper is a cross-platform parenting companion built with .NET MAUI. Today, it helps parents and caregivers organize tasks, track appointments, manage baby profiles, and visualize schedules through checklist and calendar experiences.
+GuardianAngel is a cross-platform parenting companion built with .NET MAUI. Today, it helps parents and caregivers organize tasks, track appointments, manage baby profiles, and visualize schedules through checklist and calendar experiences.
 
 The project is currently a functional prototype in active development. Phase 4 (vaccine tracker) and its follow-ups are concluded. Phase 5 is concluded too: it added a dual UI mode (a boy / girl palette in place of a light / dark mode) and brought the companion to life with interactive animations, the chat page and the settings for the caregiver's own API key, a carefully scoped AI helper (Cub answers in the chat through Claude, on the caregiver's own key), and a light personality adjustment, with a check on every reply. Phase 6 is concluded too: user data now survives app updates through EF Core migrations, and unused package references are gone. Phase 7 is concluded too: the app is mobile ready, with Android in CI, a phone-width polish pass and an accessibility pass (screen-reader names, text up to 200% without clipping). Phase 8 finishes the road to v1.0, a first release on Android and Windows: release and distribution (Google Play, the Microsoft Store and a Windows download). The shipped task, appointment, baby-profile, vaccine, and filtering experience stays as it is.
 
 ## Vision and Experience
 
-BabyBuddyHelper is evolving from a task and appointment manager into a warm, friendly, and supportive companion for everyday family life. It is intended to feel low-stress and encouraging, helping caregivers keep track of routines and baby-care activities without becoming another productivity application.
+GuardianAngel is evolving from a task and appointment manager into a warm, friendly, and supportive companion for everyday family life. It is intended to feel low-stress and encouraging, helping caregivers keep track of routines and baby-care activities without becoming another productivity application.
 
 The current experience already includes an animated companion character (Cub waves, claps, dances and nods), supportive toast feedback, and an optional chat where Cub gives tips and answers basic questions (not a doctor or therapist) in a style and reply length the family can adjust. The companion is intended to be welcoming and supportive, not a general-purpose AI chatbot. Planned direction starts with a first release, then user accounts and cloud synchronization.
 
@@ -189,7 +189,7 @@ MVVM remains deferred until the application's complexity justifies it.
 ## Project Structure
 
 ```text
-BabyBuddyHelper/
+GuardianAngel/
 │
 ├── Core/
 │   ├── Models/
@@ -306,21 +306,21 @@ BabyBuddyHelper/
 │       └── Styles.xaml
 │
 ├── test/
-│   └── BabyBuddyHelper.Tests/
+│   └── GuardianAngel.Tests/
 │       ├── Infrastructure/
 │       ├── Services/
 │       ├── Models/
 │       └── Remote/
 │
 ├── tools/
-│   ├── BabyBuddyHelper.DesignTime/
+│   ├── GuardianAngel.DesignTime/
 │   └── cub/
 │       ├── generate_cub.py
 │       └── preview.html
 │
 ├── MauiProgram.cs
 ├── App.xaml
-└── BabyBuddyHelper.csproj
+└── GuardianAngel.csproj
 ```
 
 ---
@@ -342,8 +342,8 @@ Platform-specific requirements:
 ### Clone Repository
 
 ```bash
-git clone https://github.com/MatheusCastro99/BabyBuddyHelper.git
-cd BabyBuddyHelper
+git clone https://github.com/MatheusCastro99/GuardianAngel.git
+cd GuardianAngel
 ```
 
 ### Restore Packages
@@ -355,20 +355,20 @@ dotnet restore
 ### Build
 
 ```bash
-dotnet build BabyBuddyHelper.csproj -f net10.0-windows10.0.19041.0
+dotnet build GuardianAngel.csproj -f net10.0-windows10.0.19041.0
 ```
 
-Name the project: at the root, MSBuild otherwise builds the solution (`BabyBuddyHelper.slnx`), whose test and design-time projects have no Windows target, so `-f` would fail for them. Swap the target framework to build another platform (for example `net10.0-android`).
+Name the project: at the root, MSBuild otherwise builds the solution (`GuardianAngel.slnx`), whose test and design-time projects have no Windows target, so `-f` would fail for them. Swap the target framework to build another platform (for example `net10.0-android`).
 
 The build compiles the Syncfusion license from `SYNCFUSION_LICENSE` in `.env` (CI builds without it; shipped builds will get it from the environment). A key is valid for one Syncfusion major version only, so a major package upgrade needs a new key.
 
 ### Test
 
 ```bash
-dotnet test --project test/BabyBuddyHelper.Tests/BabyBuddyHelper.Tests.csproj
+dotnet test --project test/GuardianAngel.Tests/GuardianAngel.Tests.csproj
 ```
 
-The tests cover `Core/` and `Remote/`, and run on a SQLite in-memory database and a fake network, never on the app's own database or a real provider. New tests go in `test/BabyBuddyHelper.Tests/`: `Services/` for tests through the cache services, `Models/` for model logic, `Remote/` for off-device clients on a fake network, `Infrastructure/` for the test host. Inside `Services/` and `Models/`, tests sit in the same feature subfolder (`Baby`, `TaskList`, `Vaccine`, `Cub`) as the code they test; cross-feature tests stay at the root. A change to `Core/` behaviour comes with tests.
+The tests cover `Core/` and `Remote/`, and run on a SQLite in-memory database and a fake network, never on the app's own database or a real provider. New tests go in `test/GuardianAngel.Tests/`: `Services/` for tests through the cache services, `Models/` for model logic, `Remote/` for off-device clients on a fake network, `Infrastructure/` for the test host. Inside `Services/` and `Models/`, tests sit in the same feature subfolder (`Baby`, `TaskList`, `Vaccine`, `Cub`) as the code they test; cross-feature tests stay at the root. A change to `Core/` behaviour comes with tests.
 
 ---
 
@@ -427,7 +427,7 @@ Developed as part of:
 
 Issues, feature requests, and feedback are welcome through GitHub Issues:
 
-https://github.com/MatheusCastro99/BabyBuddyHelper/issues
+https://github.com/MatheusCastro99/GuardianAngel/issues
 
 ---
 
@@ -436,4 +436,4 @@ https://github.com/MatheusCastro99/BabyBuddyHelper/issues
 **Matheus Castro**
 
 Repository:
-https://github.com/MatheusCastro99/BabyBuddyHelper
+https://github.com/MatheusCastro99/GuardianAngel

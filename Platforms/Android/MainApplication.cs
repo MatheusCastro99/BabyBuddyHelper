@@ -1,7 +1,7 @@
 ﻿using Android.App;
 using Android.Runtime;
 
-namespace BabyBuddyHelper.Platforms.Android
+namespace GuardianAngel.Platforms.Android
 {
     [Application]
     public class MainApplication : MauiApplication

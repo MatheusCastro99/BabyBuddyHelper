@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             xmlns:controls="clr-namespace:BabyBuddyHelper.UI.Controls"
-             x:Class="BabyBuddyHelper.UI.Controls.ToastView"
+             xmlns:controls="clr-namespace:GuardianAngel.UI.Controls"
+             x:Class="GuardianAngel.UI.Controls.ToastView"
              x:Name="ToastRoot"
              InputTransparent="True"
              IsVisible="False"
@@ -11,14 +11,14 @@
              VerticalOptions="End"
              Margin="12,0,12,18">
 
-    <Border BackgroundColor="{DynamicResource BabyBuddySurface}"
+    <Border BackgroundColor="{DynamicResource GuardianAngelSurface}"
             StrokeThickness="0"
             Padding="12,10"
             StrokeShape="RoundRectangle 20"
             HorizontalOptions="Fill">
         <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10" VerticalOptions="Center">
             <Border Grid.Column="0"
-                    BackgroundColor="{DynamicResource BabyBuddySecondary}"
+                    BackgroundColor="{DynamicResource GuardianAngelSecondary}"
                     StrokeThickness="0"
                     Padding="4"
                     WidthRequest="64"

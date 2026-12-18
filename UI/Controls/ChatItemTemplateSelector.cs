@@ -1,4 +1,4 @@
-namespace BabyBuddyHelper.UI.Controls
+namespace GuardianAngel.UI.Controls
 {
     public enum ChatItemKind
     {

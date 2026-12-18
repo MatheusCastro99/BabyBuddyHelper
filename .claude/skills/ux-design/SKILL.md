@@ -1,6 +1,6 @@
 ---
 name: ux-design
-description: UX/UI lens for BabyBuddyHelper. Checks screens, XAML changes, flows and copy against the Parenting Companion identity, the UI guidelines, the shared style tokens and basic accessibility. Use when designing or reviewing a page or control, touching XAML styling, writing user-facing text (toasts, labels, empty states), or planning a redesign.
+description: UX/UI lens for GuardianAngel. Checks screens, XAML changes, flows and copy against the Parenting Companion identity, the UI guidelines, the shared style tokens and basic accessibility. Use when designing or reviewing a page or control, touching XAML styling, writing user-facing text (toasts, labels, empty states), or planning a redesign.
 ---
 
 # UX Design
@@ -10,7 +10,7 @@ This skill adds a UX lens on top of the session context. It produces a **recomme
 ## 1. Load context
 
 - `Harness_Config/Context/UI_GUIDELINES.md` is **the authority**: identity, principles, palette, typography, screen purposes. Don't restate it; apply it.
-- `Resources/Styles/Palettes/BoyPalette.xaml` and `GirlPalette.xaml` hold the palette colors (`BabyBuddy*`, `Primary*`, ...) with identical keys; pages read them via `DynamicResource`, and the user switches palette at runtime. `Resources/Styles/Colors.xaml` holds the shared neutrals. `Resources/Styles/Styles.xaml` holds the named styles (`PrimaryAction`, `SecondaryAction`, `PageTitle`, `SectionTitle`, `BodyText`, `CaptionText`, `Headline`, `SubHeadline`), consumed via `StaticResource`. Both palettes are light; there is no dark mode, and `AppThemeBinding` is not used.
+- `Resources/Styles/Palettes/BoyPalette.xaml` and `GirlPalette.xaml` hold the palette colors (`GuardianAngel*`, `Primary*`, ...) with identical keys; pages read them via `DynamicResource`, and the user switches palette at runtime. `Resources/Styles/Colors.xaml` holds the shared neutrals. `Resources/Styles/Styles.xaml` holds the named styles (`PrimaryAction`, `SecondaryAction`, `PageTitle`, `SectionTitle`, `BodyText`, `CaptionText`, `Headline`, `SubHeadline`), consumed via `StaticResource`. Both palettes are light; there is no dark mode, and `AppThemeBinding` is not used.
 - The XAML and code-behind of the page being changed, in `UI/Pages/` or `UI/Controls/`.
 
 You can't see the running app. Base findings on the XAML and say what the owner should look at on screen.

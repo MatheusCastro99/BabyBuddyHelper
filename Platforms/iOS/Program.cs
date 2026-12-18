@@ -1,6 +1,6 @@
 ﻿using UIKit;
 
-namespace BabyBuddyHelper.Platforms.iOS
+namespace GuardianAngel.Platforms.iOS
 {
     public class Program
     {

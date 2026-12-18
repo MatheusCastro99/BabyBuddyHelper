@@ -1,14 +1,14 @@
-using BabyBuddyHelper.Core.Exceptions;
-using BabyBuddyHelper.Core.Interfaces;
-using BabyBuddyHelper.Core.Models.Baby;
-using BabyBuddyHelper.Core.Models.TaskList;
-using BabyBuddyHelper.Core.Models.Vaccine;
+using GuardianAngel.Core.Exceptions;
+using GuardianAngel.Core.Interfaces;
+using GuardianAngel.Core.Models.Baby;
+using GuardianAngel.Core.Models.TaskList;
+using GuardianAngel.Core.Models.Vaccine;
 using Microsoft.EntityFrameworkCore;
 using System.Data.Common;
 using System.Diagnostics;
 using System.Runtime.CompilerServices;
 
-namespace BabyBuddyHelper.Core.Persistence
+namespace GuardianAngel.Core.Persistence
 {
     //EF Core SQLite implementation of the persistence boundary. Every call uses its own short-lived context.
     //Every public method runs through ExecuteReadAsync or ExecuteWriteAsync, which turn database failures into DbCommunicationException.

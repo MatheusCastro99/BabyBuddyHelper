@@ -1,4 +1,4 @@
-namespace BabyBuddyHelper.UI.Services;
+namespace GuardianAngel.UI.Services;
 
 //Lays out a two-cell form row. Side by side (two equal columns) while each cell's natural width fits its half; stacked, one above the
 //other, when either wouldn't (large text, or a narrow phone), so a date, a time or a placeholder is never cut off.

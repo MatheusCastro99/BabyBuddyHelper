@@ -1,0 +1,9 @@
+<Solution>
+  <Project Path="GuardianAngel.csproj" />
+  <Folder Name="/test/">
+    <Project Path="test/GuardianAngel.Tests/GuardianAngel.Tests.csproj" />
+  </Folder>
+  <Folder Name="/tools/">
+    <Project Path="tools/GuardianAngel.DesignTime/GuardianAngel.DesignTime.csproj" />
+  </Folder>
+</Solution>

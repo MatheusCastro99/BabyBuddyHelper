@@ -1,19 +1,19 @@
-using BabyBuddyHelper.Core.Exceptions;
-using BabyBuddyHelper.Core.Interfaces.Baby;
-using BabyBuddyHelper.Core.Interfaces.Cub;
-using BabyBuddyHelper.Core.Interfaces.Vaccine;
-using BabyBuddyHelper.Core.Interfaces;
-using BabyBuddyHelper.Core.Models.Baby;
-using BabyBuddyHelper.Core.Models.Cub;
-using BabyBuddyHelper.Core.Services.Cub;
-using BabyBuddyHelper.UI.Controls;
+using GuardianAngel.Core.Exceptions;
+using GuardianAngel.Core.Interfaces.Baby;
+using GuardianAngel.Core.Interfaces.Cub;
+using GuardianAngel.Core.Interfaces.Vaccine;
+using GuardianAngel.Core.Interfaces;
+using GuardianAngel.Core.Models.Baby;
+using GuardianAngel.Core.Models.Cub;
+using GuardianAngel.Core.Services.Cub;
+using GuardianAngel.UI.Controls;
 using CommunityToolkit.Maui;
 using CommunityToolkit.Maui.Extensions;
 using Microsoft.Maui.Controls.PlatformConfiguration.AndroidSpecific;
 using Microsoft.Maui.Controls.Shapes;
 using System.Collections.ObjectModel;
 
-namespace BabyBuddyHelper.UI.Pages;
+namespace GuardianAngel.UI.Pages;
 
 //The chat with Cub: a pushed page opened from the companion card (ADR-016). It only ever asks the key store whether
 //a key exists; the key itself is never read here. The conversation lives in this page and goes away with it.

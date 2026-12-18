@@ -1,12 +1,12 @@
-using BabyBuddyHelper.Core.Exceptions;
-using BabyBuddyHelper.Core.Interfaces.Baby;
-using BabyBuddyHelper.Core.Interfaces.TaskList;
-using BabyBuddyHelper.Core.Models.TaskList;
-using BabyBuddyHelper.UI.Services;
+using GuardianAngel.Core.Exceptions;
+using GuardianAngel.Core.Interfaces.Baby;
+using GuardianAngel.Core.Interfaces.TaskList;
+using GuardianAngel.Core.Models.TaskList;
+using GuardianAngel.UI.Services;
 using Microsoft.Maui.Controls.PlatformConfiguration.AndroidSpecific;
 using System.Diagnostics;
 
-namespace BabyBuddyHelper.UI.Pages;
+namespace GuardianAngel.UI.Pages;
 
 public partial class AddTaskPage : ContentPage
 {

@@ -1,6 +1,6 @@
-using BabyBuddyHelper.Resources.Styles.Palettes;
+using GuardianAngel.Resources.Styles.Palettes;
 
-namespace BabyBuddyHelper.UI.Services
+namespace GuardianAngel.UI.Services
 {
     /// <summary>
     /// The app's two color palettes. They take the place of a light / dark mode.
@@ -64,7 +64,7 @@ namespace BabyBuddyHelper.UI.Services
         {
 #if ANDROID
             //Dark status bar icons need Android 6 (API 23); the toolkit's calls are marked the same
-            if (OperatingSystem.IsAndroidVersionAtLeast(23) && Application.Current is { } app && app.Resources.TryGetValue("BabyBuddyBackground", out object? background) && background is Color color)
+            if (OperatingSystem.IsAndroidVersionAtLeast(23) && Application.Current is { } app && app.Resources.TryGetValue("GuardianAngelBackground", out object? background) && background is Color color)
             {
                 CommunityToolkit.Maui.Core.Platform.StatusBar.SetColor(color);
                 CommunityToolkit.Maui.Core.Platform.StatusBar.SetStyle(CommunityToolkit.Maui.Core.StatusBarStyle.DarkContent);
@@ -85,7 +85,7 @@ namespace BabyBuddyHelper.UI.Services
         {
             //The saved choice, not Current: the activity's first theme can be built before the app has swapped the saved
             //palette in, and a switch saves the new choice before it gets here
-            theme?.ApplyStyle(Saved() == PaletteStyle.Girl ? Resource.Style.BabyBuddyAccentGirl : Resource.Style.BabyBuddyAccentBoy, true);
+            theme?.ApplyStyle(Saved() == PaletteStyle.Girl ? Resource.Style.GuardianAngelAccentGirl : Resource.Style.GuardianAngelAccentBoy, true);
         }
 #endif
 
@@ -99,7 +99,7 @@ namespace BabyBuddyHelper.UI.Services
 #if ANDROID
             if (!OperatingSystem.IsAndroidVersionAtLeast(23)
                 || Application.Current is not { } app
-                || !app.Resources.TryGetValue("BabyBuddyBackground", out object? background)
+                || !app.Resources.TryGetValue("GuardianAngelBackground", out object? background)
                 || background is not Color color
                 || Microsoft.Maui.ApplicationModel.Platform.CurrentActivity is not AndroidX.Fragment.App.FragmentActivity activity)
             {

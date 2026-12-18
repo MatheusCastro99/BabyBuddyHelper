@@ -1,6 +1,6 @@
 ﻿using Foundation;
 
-namespace BabyBuddyHelper.Platforms.iOS
+namespace GuardianAngel.Platforms.iOS
 {
     [Register("AppDelegate")]
     public class AppDelegate : MauiUIApplicationDelegate

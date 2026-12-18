@@ -1,9 +1,9 @@
-using BabyBuddyHelper.Core.Exceptions;
-using BabyBuddyHelper.Core.Interfaces.Vaccine;
-using BabyBuddyHelper.Core.Models.Vaccine;
-using BabyBuddyHelper.UI.Services;
+using GuardianAngel.Core.Exceptions;
+using GuardianAngel.Core.Interfaces.Vaccine;
+using GuardianAngel.Core.Models.Vaccine;
+using GuardianAngel.UI.Services;
 
-namespace BabyBuddyHelper.UI.Pages;
+namespace GuardianAngel.UI.Pages;
 
 //The single editor for one baby's record of one vaccine (ADR-004 pattern). Opened from a vaccine in BabyProfilePage's Vaccines section:
 //it creates the record when there is none yet, or edits and removes the existing one.

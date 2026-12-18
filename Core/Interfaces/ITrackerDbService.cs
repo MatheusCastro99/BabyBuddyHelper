@@ -1,8 +1,8 @@
-using BabyBuddyHelper.Core.Models.Baby;
-using BabyBuddyHelper.Core.Models.TaskList;
-using BabyBuddyHelper.Core.Models.Vaccine;
+using GuardianAngel.Core.Models.Baby;
+using GuardianAngel.Core.Models.TaskList;
+using GuardianAngel.Core.Models.Vaccine;
 
-namespace BabyBuddyHelper.Core.Interfaces
+namespace GuardianAngel.Core.Interfaces
 {
     //Persistence boundary for tasks, appointments, baby profiles, and vaccination records. Only the cache services (TaskListService,
     //BabyProfileService, VaccineService) talk to it; pages never do. Records are located by Id (ADR-007).
