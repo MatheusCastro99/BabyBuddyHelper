@@ -48,7 +48,7 @@ namespace GuardianAngel.Core.Services.Cub
             }
 
             CubReply grade = await chatClient.GetReplyAsync(
-                [new ChatTurn(ChatSpeaker.Parent, CubGuidelines.BuildGradeRequest(parentMessage, reply.Text))],
+                (ChatTurn[])[new ChatTurn(ChatSpeaker.Parent, CubGuidelines.BuildGradeRequest(parentMessage, reply.Text))],
                 CubGuidelines.BuildGraderPrompt(personality, babyPicked), CubGuidelines.MaxGradeTokens, CubThinking.Low, cancellationToken);
 
             if (CubReplyChecks.IsPassingGrade(grade.Text))

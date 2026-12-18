@@ -279,7 +279,7 @@
         <Setter Property="Shell.ForegroundColor" Value="{DynamicResource GuardianAngelText}" />
         <Setter Property="Shell.TitleColor" Value="{DynamicResource GuardianAngelText}" />
         <Setter Property="Shell.DisabledColor" Value="{StaticResource Gray200}" />
-        <Setter Property="Shell.UnselectedColor" Value="{StaticResource Gray400}" />
+        <Setter Property="Shell.UnselectedColor" Value="{DynamicResource GuardianAngelMuted}" />
         <Setter Property="Shell.NavBarHasShadow" Value="True" />
         <Setter Property="Shell.TabBarBackgroundColor" Value="{DynamicResource GuardianAngelSurface}" />
         <Setter Property="Shell.TabBarForegroundColor" Value="{DynamicResource GuardianAngelPrimary}" />
@@ -291,13 +291,6 @@
         <Setter Property="BarBackgroundColor" Value="{DynamicResource GuardianAngelSurface}" />
         <Setter Property="BarTextColor" Value="{DynamicResource GuardianAngelText}" />
         <Setter Property="IconColor" Value="{DynamicResource GuardianAngelPrimary}" />
-    </Style>
-
-    <Style TargetType="TabbedPage">
-        <Setter Property="BarBackgroundColor" Value="{DynamicResource GuardianAngelSurface}" />
-        <Setter Property="BarTextColor" Value="{DynamicResource GuardianAngelText}" />
-        <Setter Property="UnselectedTabColor" Value="{StaticResource Gray400}" />
-        <Setter Property="SelectedTabColor" Value="{DynamicResource GuardianAngelPrimary}" />
     </Style>
 
     <Style TargetType="Path">
