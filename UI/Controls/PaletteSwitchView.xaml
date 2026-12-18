@@ -26,7 +26,7 @@
                     HeightRequest="20"
                     StrokeThickness="0"
                     StrokeShape="RoundRectangle 10"
-                    BackgroundColor="{DynamicResource BabyBuddyBorder}"
+                    BackgroundColor="{DynamicResource GuardianAngelBorder}"
                     HorizontalOptions="Center"
                     VerticalOptions="Center" />
 
@@ -37,7 +37,7 @@
                     WidthRequest="48"
                     HeightRequest="28"
                     StrokeThickness="2"
-                    Stroke="{DynamicResource BabyBuddyText}"
+                    Stroke="{DynamicResource GuardianAngelText}"
                     StrokeShape="RoundRectangle 14"
                     BackgroundColor="Transparent"
                     HorizontalOptions="Center"
@@ -46,7 +46,7 @@
             <Ellipse InputTransparent="True"
                      WidthRequest="14"
                      HeightRequest="14"
-                     Fill="{DynamicResource BabyBuddyText}"
+                     Fill="{DynamicResource GuardianAngelText}"
                      HorizontalOptions="Center"
                      VerticalOptions="Center"
                      TranslationX="-8">

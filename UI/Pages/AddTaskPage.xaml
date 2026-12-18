@@ -3,7 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="GuardianAngel.UI.Pages.AddTaskPage"
              Title="Add Task"
-             BackgroundColor="{DynamicResource BabyBuddyBackground}">
+             BackgroundColor="{DynamicResource GuardianAngelBackground}">
 
     <!--Cancel and Save sit under the scrolling form, so they are visible when the page opens and stay above the keyboard (#176).
         SafeAreaEdges="All" keeps the form clear of the system bars and lifts the page for the keyboard (#194)-->
@@ -15,10 +15,10 @@
                     <Label Text="Keep the next step simple and clear." Style="{StaticResource CaptionText}" HorizontalTextAlignment="Center" />
                 </VerticalStackLayout>
 
-                <Border BackgroundColor="{DynamicResource BabyBuddySurface}" StrokeThickness="0" Padding="18" StrokeShape="RoundRectangle 24">
+                <Border BackgroundColor="{DynamicResource GuardianAngelSurface}" StrokeThickness="0" Padding="18" StrokeShape="RoundRectangle 24">
                     <VerticalStackLayout Spacing="18">
                         <Label Text="Task Details" Style="{StaticResource SectionTitle}" />
-                        <Entry x:Name="TaskNameEntry" Placeholder="Task name" TextColor="{DynamicResource BabyBuddyText}">
+                        <Entry x:Name="TaskNameEntry" Placeholder="Task name" TextColor="{DynamicResource GuardianAngelText}">
                             <Entry.Keyboard>
                                 <Keyboard x:FactoryMethod="Create">
                                     <x:Arguments>
@@ -27,7 +27,7 @@
                                 </Keyboard>
                             </Entry.Keyboard>
                         </Entry>
-                        <Entry x:Name="DescriptionEntry" Placeholder="Description" TextColor="{DynamicResource BabyBuddyText}">
+                        <Entry x:Name="DescriptionEntry" Placeholder="Description" TextColor="{DynamicResource GuardianAngelText}">
                             <Entry.Keyboard>
                                 <Keyboard x:FactoryMethod="Create">
                                     <x:Arguments>
@@ -58,30 +58,30 @@
 
                         <StackLayout IsVisible="{Binding Source={x:Reference IsAppointmentCheckBox}, Path=IsChecked}" Spacing="12" Margin="0,8,0,0">
                             <Label Text="Date" Style="{StaticResource SectionTitle}" SemanticProperties.HeadingLevel="None" />
-                            <Border BackgroundColor="{DynamicResource BabyBuddySurfaceAlt}" Stroke="{DynamicResource BabyBuddyBorder}" StrokeShape="RoundRectangle 12" Padding="10,8">
-                                <DatePicker x:Name="DateEntry" SemanticProperties.Hint="Appointment date" MinimumDate="01/01/2025" MinimumHeightRequest="48" TextColor="{DynamicResource BabyBuddyText}" />
+                            <Border BackgroundColor="{DynamicResource GuardianAngelSurfaceAlt}" Stroke="{DynamicResource GuardianAngelBorder}" StrokeShape="RoundRectangle 12" Padding="10,8">
+                                <DatePicker x:Name="DateEntry" SemanticProperties.Hint="Appointment date" MinimumDate="01/01/2025" MinimumHeightRequest="48" TextColor="{DynamicResource GuardianAngelText}" />
                             </Border>
 
                             <!--Start and End side by side, or one above the other when a time is too wide for its half (large text): OnPairSizeChanged-->
                             <Grid ColumnDefinitions="*,*" ColumnSpacing="12" SizeChanged="OnPairSizeChanged">
                                 <VerticalStackLayout Spacing="6">
                                     <Label Text="Start" Style="{StaticResource BodyText}" HorizontalTextAlignment="Center" />
-                                    <Border BackgroundColor="{DynamicResource BabyBuddySurfaceAlt}" Stroke="{DynamicResource BabyBuddyBorder}" StrokeShape="RoundRectangle 12" Padding="10,8">
-                                        <TimePicker x:Name="StartingTimeEntry" SemanticProperties.Hint="Start time" MinimumHeightRequest="48" HorizontalOptions="Center" BackgroundColor="Transparent" TextColor="{DynamicResource BabyBuddyText}" />
+                                    <Border BackgroundColor="{DynamicResource GuardianAngelSurfaceAlt}" Stroke="{DynamicResource GuardianAngelBorder}" StrokeShape="RoundRectangle 12" Padding="10,8">
+                                        <TimePicker x:Name="StartingTimeEntry" SemanticProperties.Hint="Start time" MinimumHeightRequest="48" HorizontalOptions="Center" BackgroundColor="Transparent" TextColor="{DynamicResource GuardianAngelText}" />
                                     </Border>
                                 </VerticalStackLayout>
                                 <VerticalStackLayout Spacing="6">
                                     <Label Text="End" Style="{StaticResource BodyText}" HorizontalTextAlignment="Center" />
-                                    <Border BackgroundColor="{DynamicResource BabyBuddySurfaceAlt}" Stroke="{DynamicResource BabyBuddyBorder}" StrokeShape="RoundRectangle 12" Padding="10,8">
-                                        <TimePicker x:Name="EndingTimeEntry" SemanticProperties.Hint="End time" MinimumHeightRequest="48" HorizontalOptions="Center" BackgroundColor="Transparent" TextColor="{DynamicResource BabyBuddyText}" />
+                                    <Border BackgroundColor="{DynamicResource GuardianAngelSurfaceAlt}" Stroke="{DynamicResource GuardianAngelBorder}" StrokeShape="RoundRectangle 12" Padding="10,8">
+                                        <TimePicker x:Name="EndingTimeEntry" SemanticProperties.Hint="End time" MinimumHeightRequest="48" HorizontalOptions="Center" BackgroundColor="Transparent" TextColor="{DynamicResource GuardianAngelText}" />
                                     </Border>
                                 </VerticalStackLayout>
                             </Grid>
 
                             <Label Text="Location" Style="{StaticResource SectionTitle}" SemanticProperties.HeadingLevel="None" />
-                            <Border BackgroundColor="{DynamicResource BabyBuddySurfaceAlt}" Stroke="{DynamicResource BabyBuddyBorder}" StrokeShape="RoundRectangle 12" Padding="10,8">
+                            <Border BackgroundColor="{DynamicResource GuardianAngelSurfaceAlt}" Stroke="{DynamicResource GuardianAngelBorder}" StrokeShape="RoundRectangle 12" Padding="10,8">
                                 <!--The global Entry style fills with Surface, which shows as a lighter patch inside this SurfaceAlt border-->
-                                <Entry x:Name="LocationEntry" Placeholder="Location" BackgroundColor="Transparent" TextColor="{DynamicResource BabyBuddyText}">
+                                <Entry x:Name="LocationEntry" Placeholder="Location" BackgroundColor="Transparent" TextColor="{DynamicResource GuardianAngelText}">
                                     <Entry.Keyboard>
                                         <Keyboard x:FactoryMethod="Create">
                                             <x:Arguments>

@@ -11,14 +11,14 @@
              VerticalOptions="End"
              Margin="12,0,12,18">
 
-    <Border BackgroundColor="{DynamicResource BabyBuddySurface}"
+    <Border BackgroundColor="{DynamicResource GuardianAngelSurface}"
             StrokeThickness="0"
             Padding="12,10"
             StrokeShape="RoundRectangle 20"
             HorizontalOptions="Fill">
         <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10" VerticalOptions="Center">
             <Border Grid.Column="0"
-                    BackgroundColor="{DynamicResource BabyBuddySecondary}"
+                    BackgroundColor="{DynamicResource GuardianAngelSecondary}"
                     StrokeThickness="0"
                     Padding="4"
                     WidthRequest="64"

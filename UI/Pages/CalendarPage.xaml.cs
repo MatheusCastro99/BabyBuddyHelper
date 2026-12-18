@@ -62,8 +62,8 @@ public partial class CalendarPage : ContentPage
         RefreshSelectedBabyFilterLabel();
         ApplyPaletteColors();
 
-        Color? appointmentFill = GetPaletteColor("BabyBuddyAccent");
-        Color? appointmentText = GetPaletteColor("BabyBuddyText");
+        Color? appointmentFill = GetPaletteColor("GuardianAngelAccent");
+        Color? appointmentText = GetPaletteColor("GuardianAngelText");
 
         TaskList = _taskListService.GetAppointments(_selectedBabyFilterId).ToObservableCollection(); //Update TaskList with the latest appointments
 
@@ -97,7 +97,7 @@ public partial class CalendarPage : ContentPage
     //A missing key leaves Syncfusion's default.
     private void ApplyPaletteColors()
     {
-        if (GetPaletteColor("BabyBuddySurface") is Color headerFill)
+        if (GetPaletteColor("GuardianAngelSurface") is Color headerFill)
         {
             Calendar.HeaderView.Background = new SolidColorBrush(headerFill);
         }

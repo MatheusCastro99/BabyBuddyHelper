@@ -4,7 +4,7 @@
              x:Class="GuardianAngel.UI.Pages.AddVaccineRecordPage"
              Title="Vaccine Record"
              SafeAreaEdges="Container"
-             BackgroundColor="{DynamicResource BabyBuddyBackground}">
+             BackgroundColor="{DynamicResource GuardianAngelBackground}">
 
     <ScrollView>
         <VerticalStackLayout Padding="20" Spacing="18">
@@ -14,7 +14,7 @@
                 <Label Text="Keep track of doses and dates." Style="{StaticResource CaptionText}" HorizontalTextAlignment="Center" />
             </VerticalStackLayout>
 
-            <Border BackgroundColor="{DynamicResource BabyBuddySurface}" StrokeThickness="0" Padding="18" StrokeShape="RoundRectangle 24">
+            <Border BackgroundColor="{DynamicResource GuardianAngelSurface}" StrokeThickness="0" Padding="18" StrokeShape="RoundRectangle 24">
                 <VerticalStackLayout Spacing="18">
                     <!--Hidden for a seasonal vaccine: it's given again each season, so there's no total-->
                     <VerticalStackLayout x:Name="TotalDosesSection" Spacing="6">
@@ -37,8 +37,8 @@
                     <!--Only shown once a dose has been given: with no doses there is no last date-->
                     <VerticalStackLayout x:Name="LastDoseSection" Spacing="10">
                         <Label Text="Last dose given on" Style="{StaticResource SectionTitle}" SemanticProperties.HeadingLevel="None" />
-                        <Border BackgroundColor="{DynamicResource BabyBuddySurfaceAlt}" Stroke="{DynamicResource BabyBuddyBorder}" StrokeShape="RoundRectangle 12" Padding="10,8">
-                            <DatePicker x:Name="LastDosePicker" SemanticProperties.Hint="Last dose date" MinimumHeightRequest="48" TextColor="{DynamicResource BabyBuddyText}" />
+                        <Border BackgroundColor="{DynamicResource GuardianAngelSurfaceAlt}" Stroke="{DynamicResource GuardianAngelBorder}" StrokeShape="RoundRectangle 12" Padding="10,8">
+                            <DatePicker x:Name="LastDosePicker" SemanticProperties.Hint="Last dose date" MinimumHeightRequest="48" TextColor="{DynamicResource GuardianAngelText}" />
                         </Border>
                     </VerticalStackLayout>
 
@@ -53,8 +53,8 @@
                                 </Label.GestureRecognizers>
                             </Label>
                         </Grid>
-                        <Border x:Name="NextDosePickerBorder" BackgroundColor="{DynamicResource BabyBuddySurfaceAlt}" Stroke="{DynamicResource BabyBuddyBorder}" StrokeShape="RoundRectangle 12" Padding="10,8">
-                            <DatePicker x:Name="NextDosePicker" SemanticProperties.Hint="Next dose date" MinimumHeightRequest="48" TextColor="{DynamicResource BabyBuddyText}" />
+                        <Border x:Name="NextDosePickerBorder" BackgroundColor="{DynamicResource GuardianAngelSurfaceAlt}" Stroke="{DynamicResource GuardianAngelBorder}" StrokeShape="RoundRectangle 12" Padding="10,8">
+                            <DatePicker x:Name="NextDosePicker" SemanticProperties.Hint="Next dose date" MinimumHeightRequest="48" TextColor="{DynamicResource GuardianAngelText}" />
                         </Border>
                     </VerticalStackLayout>
 

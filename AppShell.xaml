@@ -5,13 +5,13 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:pages="clr-namespace:GuardianAngel.UI.Pages"
     Title="GuardianAngel"
-    Shell.BackgroundColor="{DynamicResource BabyBuddyBackground}"
-    Shell.ForegroundColor="{DynamicResource BabyBuddyText}"
-    Shell.TitleColor="{DynamicResource BabyBuddyText}"
-    Shell.TabBarBackgroundColor="{DynamicResource BabyBuddySurface}"
-    Shell.TabBarForegroundColor="{DynamicResource BabyBuddyText}"
-    Shell.TabBarTitleColor="{DynamicResource BabyBuddyText}"
-    Shell.TabBarUnselectedColor="{DynamicResource BabyBuddyMuted}">
+    Shell.BackgroundColor="{DynamicResource GuardianAngelBackground}"
+    Shell.ForegroundColor="{DynamicResource GuardianAngelText}"
+    Shell.TitleColor="{DynamicResource GuardianAngelText}"
+    Shell.TabBarBackgroundColor="{DynamicResource GuardianAngelSurface}"
+    Shell.TabBarForegroundColor="{DynamicResource GuardianAngelText}"
+    Shell.TabBarTitleColor="{DynamicResource GuardianAngelText}"
+    Shell.TabBarUnselectedColor="{DynamicResource GuardianAngelMuted}">
     
     <TabBar >
         <ShellContent

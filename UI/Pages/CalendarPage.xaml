@@ -5,7 +5,7 @@
              xmlns:controls="clr-namespace:GuardianAngel.UI.Controls"
              x:Class="GuardianAngel.UI.Pages.CalendarPage"
              Title="Calendar"
-             BackgroundColor="{DynamicResource BabyBuddyBackground}">
+             BackgroundColor="{DynamicResource GuardianAngelBackground}">
     <ContentPage.Resources>
         <!--A quiet header control: no fill, a PrimaryDark glyph or label, and at least 48x48 dp to tap (#193)-->
         <Style x:Key="CalendarHeaderButton" TargetType="Button">
@@ -35,7 +35,7 @@
                     Clicked="OnCalendarBabyFilterClicked" />
         </Grid>
 
-        <Border Grid.Row="1" Padding="12" BackgroundColor="{DynamicResource BabyBuddySurface}" StrokeThickness="0" StrokeShape="RoundRectangle 28">
+        <Border Grid.Row="1" Padding="12" BackgroundColor="{DynamicResource GuardianAngelSurface}" StrokeThickness="0" StrokeShape="RoundRectangle 28">
             <scheduler:SfScheduler
                 x:Name="Calendar"
                 View="Week"
@@ -43,7 +43,7 @@
                 Tapped="OnCalendarTapped"
                 DoubleTapped="OnCalendarDoubleTapped"
                 SelectedDate="{Binding SelectedDate, Mode=TwoWay}"
-                BackgroundColor="{DynamicResource BabyBuddySurface}"
+                BackgroundColor="{DynamicResource GuardianAngelSurface}"
                 ShowNavigationArrows="False"
                 ShowTodayButton="False"
                 MinimumHeightRequest="420">
@@ -59,7 +59,7 @@
                                 <Grid ColumnDefinitions="*,Auto,Auto,Auto" ColumnSpacing="4" VerticalOptions="Center">
                                     <Label Grid.Column="0"
                                            Text="{Binding Text}"
-                                           TextColor="{DynamicResource BabyBuddyText}"
+                                           TextColor="{DynamicResource GuardianAngelText}"
                                            FontAttributes="Bold"
                                            LineBreakMode="TailTruncation"
                                            VerticalOptions="Center"

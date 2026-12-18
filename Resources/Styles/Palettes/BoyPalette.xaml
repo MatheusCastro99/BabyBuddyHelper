@@ -13,18 +13,18 @@
     <Color x:Key="SecondaryDarkText">#456785</Color>
     <Color x:Key="Tertiary">#EEF7FF</Color>
 
-    <Color x:Key="BabyBuddyBackground">#EAF5FF</Color>
-    <Color x:Key="BabyBuddySurface">#FFFFFF</Color>
-    <Color x:Key="BabyBuddySurfaceAlt">#F2FAFF</Color>
-    <Color x:Key="BabyBuddyPrimary">#7EAAC5</Color>
-    <Color x:Key="BabyBuddySecondary">#DDECF9</Color>
-    <Color x:Key="BabyBuddyAccent">#B7D6EB</Color>
-    <Color x:Key="BabyBuddySuccess">#B9DCC9</Color>
-    <Color x:Key="BabyBuddyWarm">#CFE6F4</Color>
-    <Color x:Key="BabyBuddyText">#1F3650</Color>
-    <Color x:Key="BabyBuddyMuted">#516B7F</Color>
-    <Color x:Key="BabyBuddyBorder">#D6E4EE</Color>
-    <Color x:Key="BabyBuddyShadow">#C8DDEA</Color>
+    <Color x:Key="GuardianAngelBackground">#EAF5FF</Color>
+    <Color x:Key="GuardianAngelSurface">#FFFFFF</Color>
+    <Color x:Key="GuardianAngelSurfaceAlt">#F2FAFF</Color>
+    <Color x:Key="GuardianAngelPrimary">#7EAAC5</Color>
+    <Color x:Key="GuardianAngelSecondary">#DDECF9</Color>
+    <Color x:Key="GuardianAngelAccent">#B7D6EB</Color>
+    <Color x:Key="GuardianAngelSuccess">#B9DCC9</Color>
+    <Color x:Key="GuardianAngelWarm">#CFE6F4</Color>
+    <Color x:Key="GuardianAngelText">#1F3650</Color>
+    <Color x:Key="GuardianAngelMuted">#516B7F</Color>
+    <Color x:Key="GuardianAngelBorder">#D6E4EE</Color>
+    <Color x:Key="GuardianAngelShadow">#C8DDEA</Color>
 
     <!--The edit, chevron, trash and gear icons are SVGs with their color drawn in, so each palette names its own files.
         Both tones keep 3:1 against a card or row-->

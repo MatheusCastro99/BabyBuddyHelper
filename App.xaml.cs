@@ -34,8 +34,8 @@ namespace GuardianAngel
             //Matches the Shell nav bar so the window's top edge follows the current palette, including after a switch
             //(Windows and Mac Catalyst only)
             TitleBar titleBar = new() { Title = "GuardianAngel" };
-            titleBar.SetDynamicResource(TitleBar.BackgroundColorProperty, "BabyBuddyBackground");
-            titleBar.SetDynamicResource(TitleBar.ForegroundColorProperty, "BabyBuddyText");
+            titleBar.SetDynamicResource(TitleBar.BackgroundColorProperty, "GuardianAngelBackground");
+            titleBar.SetDynamicResource(TitleBar.ForegroundColorProperty, "GuardianAngelText");
 
             Window window = new(new AppShell()) { TitleBar = titleBar };
             window.Created += OnWindowCreated;

@@ -5,7 +5,7 @@
              x:Class="GuardianAngel.UI.Pages.BabyProfilePage"
              Title="Baby Profile"
              Shell.TabBarIsVisible="{OnPlatform Default=False, WinUI=True}"
-             BackgroundColor="{DynamicResource BabyBuddyBackground}">
+             BackgroundColor="{DynamicResource GuardianAngelBackground}">
 
     <!--A pushed page hides the tab bar. Windows keeps its top tab row: it also holds the palette switch (#197)-->
     <ContentPage.Resources>
@@ -13,7 +13,7 @@
             <!--One vaccine row, shared by the routine and seasonal lists-->
             <DataTemplate x:Key="VaccineRowTemplate">
                 <!--Tapping a vaccine opens its record editor, same as tapping a baby card on MainPage-->
-                <Border Padding="16" BackgroundColor="{DynamicResource BabyBuddySurfaceAlt}" StrokeThickness="0" StrokeShape="RoundRectangle 22"
+                <Border Padding="16" BackgroundColor="{DynamicResource GuardianAngelSurfaceAlt}" StrokeThickness="0" StrokeShape="RoundRectangle 22"
                         SemanticProperties.Hint="Opens this vaccine's record">
                     <Border.GestureRecognizers>
                         <TapGestureRecognizer Tapped="OnVaccineTapped" />
@@ -49,14 +49,14 @@
                                      VerticalOptions="Center"
                                      Clicked="OnVaccineDetailsClicked" />
     
-                        <BoxView Grid.Column="3" WidthRequest="1" HeightRequest="20" Color="{DynamicResource BabyBuddyBorder}" VerticalOptions="Center" />
+                        <BoxView Grid.Column="3" WidthRequest="1" HeightRequest="20" Color="{DynamicResource GuardianAngelBorder}" VerticalOptions="Center" />
     
                         <!--The status is spelled out ("Not started", "1 of 3", "Complete", "Last: Oct 3", "Current"), never shown by color alone.
                             Complete and Current turn soft green; the text switches to PrimaryDarkText because the muted caption color is too faint on green-->
-                        <Border Grid.Column="4" Padding="10,4" BackgroundColor="{DynamicResource BabyBuddySecondary}" StrokeThickness="0" StrokeShape="RoundRectangle 10" VerticalOptions="Center">
+                        <Border Grid.Column="4" Padding="10,4" BackgroundColor="{DynamicResource GuardianAngelSecondary}" StrokeThickness="0" StrokeShape="RoundRectangle 10" VerticalOptions="Center">
                             <Border.Triggers>
                                 <DataTrigger TargetType="Border" Binding="{Binding IsPillHighlighted}" Value="True">
-                                    <Setter Property="BackgroundColor" Value="{DynamicResource BabyBuddySuccess}" />
+                                    <Setter Property="BackgroundColor" Value="{DynamicResource GuardianAngelSuccess}" />
                                 </DataTrigger>
                             </Border.Triggers>
                             <Label Text="{Binding PillText}" Style="{StaticResource CaptionText}">
@@ -96,7 +96,7 @@
     <Grid>
         <ScrollView>
             <VerticalStackLayout Padding="20" Spacing="18">
-                <Border BackgroundColor="{DynamicResource BabyBuddySurface}" StrokeThickness="0" Padding="20">
+                <Border BackgroundColor="{DynamicResource GuardianAngelSurface}" StrokeThickness="0" Padding="20">
                     <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
                         <VerticalStackLayout Spacing="6">
                             <Label Text="{Binding Name}" Style="{StaticResource PageTitle}" />
@@ -112,14 +112,14 @@
                     </Grid>
                 </Border>
 
-                <Border BackgroundColor="{DynamicResource BabyBuddySurface}" StrokeThickness="0" Padding="18">
+                <Border BackgroundColor="{DynamicResource GuardianAngelSurface}" StrokeThickness="0" Padding="18">
                     <VerticalStackLayout Spacing="16">
                         <Label Text="Growth" Style="{StaticResource SectionTitle}" SemanticProperties.HeadingLevel="Level2" />
 
                         <!--Each value shows the day it last changed, so a reader can tell how fresh it is. Hidden while there is no date:
                             a value of 0 (not measured), or one saved before the dates existed-->
                         <Grid ColumnDefinitions="*,*" ColumnSpacing="14">
-                            <Border Grid.Column="0" Padding="16" BackgroundColor="{DynamicResource BabyBuddySurfaceAlt}" StrokeThickness="0" StrokeShape="RoundRectangle 22">
+                            <Border Grid.Column="0" Padding="16" BackgroundColor="{DynamicResource GuardianAngelSurfaceAlt}" StrokeThickness="0" StrokeShape="RoundRectangle 22">
                                 <VerticalStackLayout Spacing="4">
                                     <Label Text="Weight" Style="{StaticResource CaptionText}" />
                                     <Label Text="{Binding WeightInLbs, StringFormat='{}{0:F1} lbs'}" Style="{StaticResource SectionTitle}" SemanticProperties.HeadingLevel="None" />
@@ -127,7 +127,7 @@
                                 </VerticalStackLayout>
                             </Border>
 
-                            <Border Grid.Column="1" Padding="16" BackgroundColor="{DynamicResource BabyBuddySurfaceAlt}" StrokeThickness="0" StrokeShape="RoundRectangle 22">
+                            <Border Grid.Column="1" Padding="16" BackgroundColor="{DynamicResource GuardianAngelSurfaceAlt}" StrokeThickness="0" StrokeShape="RoundRectangle 22">
                                 <VerticalStackLayout Spacing="4">
                                     <Label Text="Height" Style="{StaticResource CaptionText}" />
                                     <Label Text="{Binding HeightInFt, StringFormat='{}{0:F1} ft'}" Style="{StaticResource SectionTitle}" SemanticProperties.HeadingLevel="None" />
@@ -138,19 +138,19 @@
                     </VerticalStackLayout>
                 </Border>
 
-                <Border BackgroundColor="{DynamicResource BabyBuddySurface}" StrokeThickness="0" Padding="18">
+                <Border BackgroundColor="{DynamicResource GuardianAngelSurface}" StrokeThickness="0" Padding="18">
                     <VerticalStackLayout Spacing="16">
                         <Label Text="Feeding &amp; sleep" Style="{StaticResource SectionTitle}" SemanticProperties.HeadingLevel="Level2" />
 
                         <Grid ColumnDefinitions="*,*" ColumnSpacing="14">
-                            <Border Grid.Column="0" Padding="16" BackgroundColor="{DynamicResource BabyBuddySurfaceAlt}" StrokeThickness="0" StrokeShape="RoundRectangle 22">
+                            <Border Grid.Column="0" Padding="16" BackgroundColor="{DynamicResource GuardianAngelSurfaceAlt}" StrokeThickness="0" StrokeShape="RoundRectangle 22">
                                 <VerticalStackLayout Spacing="4">
                                     <Label Text="Last feed" Style="{StaticResource CaptionText}" />
                                     <Label Text="{Binding LastFeed, StringFormat='{}{0:MMM d, h:mm tt}'}" Style="{StaticResource SectionTitle}" SemanticProperties.HeadingLevel="None" />
                                 </VerticalStackLayout>
                             </Border>
 
-                            <Border Grid.Column="1" Padding="16" BackgroundColor="{DynamicResource BabyBuddySurfaceAlt}" StrokeThickness="0" StrokeShape="RoundRectangle 22">
+                            <Border Grid.Column="1" Padding="16" BackgroundColor="{DynamicResource GuardianAngelSurfaceAlt}" StrokeThickness="0" StrokeShape="RoundRectangle 22">
                                 <VerticalStackLayout Spacing="4">
                                     <Label Text="Last sleep" Style="{StaticResource CaptionText}" />
                                     <Label Text="{Binding LastSleep, StringFormat='{}{0:MMM d, h:mm tt}'}" Style="{StaticResource SectionTitle}" SemanticProperties.HeadingLevel="None" />
@@ -160,7 +160,7 @@
                     </VerticalStackLayout>
                 </Border>
 
-                <Border BackgroundColor="{DynamicResource BabyBuddySurface}" StrokeThickness="0" Padding="18">
+                <Border BackgroundColor="{DynamicResource GuardianAngelSurface}" StrokeThickness="0" Padding="18">
                     <VerticalStackLayout Spacing="16">
                         <Label Text="Vaccines" Style="{StaticResource SectionTitle}" SemanticProperties.HeadingLevel="Level2" />
 
