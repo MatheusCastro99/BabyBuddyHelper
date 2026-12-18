@@ -1,4 +1,4 @@
-﻿# Current Architectural Decisions
+﻿# Architecture Decision Record
 
 ### ADR-001
 
@@ -25,8 +25,8 @@ EF Core + SQLite implementation is active through `EfTrackerDbService`.
 Implementation notes:
 - Database lifecycle uses EF Core migrations (amended in #76). `EfTrackerDbService` calls `Database.MigrateAsync` once, lazily, before the first operation. It creates an empty database from `InitialCreate` and upgrades an existing one in place, so a schema change no longer loses local data. Before #76 the lifecycle used `EnsureCreated`, which never alters an existing database.
 - A schema change comes with a generated migration in `Core/Persistence/Migrations`. A merged migration is never edited or deleted. `EnsureCreated` is never used next to `Migrate`.
-- The migrations are generated through `tools/BabyBuddyHelper.DesignTime`, a small project that compiles `Core/` and holds the design-time factory and `Microsoft.EntityFrameworkCore.Design`. Neither the app nor the test project references the Design package. The recipe is in `ARCHITECTURE_DESIGN.md`.
-- A database built by `EnsureCreated` has no migration history, and `Migrate` fails on it ("table already exists"). There is no baseline code: it is reset once (delete `babybuddy.db3`, or set `ResetDatabaseOnStartup` for one run), which is fine because no release exists yet.
+- The migrations are generated through `tools/GuardianAngel.DesignTime`, a small project that compiles `Core/` and holds the design-time factory and `Microsoft.EntityFrameworkCore.Design`. Neither the app nor the test project references the Design package. The recipe is in `ARCHITECTURE_DESIGN.md`.
+- A database built by `EnsureCreated` has no migration history, and `Migrate` fails on it ("table already exists"). There is no baseline code: it is reset once (delete `guardianangel.db3`, or set `ResetDatabaseOnStartup` for one run), which is fine because no release exists yet.
 - Debug-only `ResetDatabaseOnStartup` in `Core/Persistence/EfTrackerDbService.cs` exists for one-run resets: the database is deleted, then migrated.
 - `MigrationTests` check that a fresh database applies every migration, that the model and the migration snapshot agree (`HasPendingModelChanges`), and that rows written at `InitialCreate` survive the upgrade to the latest migration.
 - Persistence operations use one short-lived `TrackerContext` per call through `IDbContextFactory<TrackerContext>`.
@@ -190,7 +190,7 @@ Status: Accepted, current.
 Data flows through one fixed path. Every layer talks only to the interface of the layer below it.
 
 Write path:
-Page (UI) -> ITaskListService / IBabyProfileService / IVaccineService (in-memory cache services) -> ITrackerDbService (EfTrackerDbService) -> TrackerContext -> babybuddy.db3 (SQLite)
+Page (UI) -> ITaskListService / IBabyProfileService / IVaccineService (in-memory cache services) -> ITrackerDbService (EfTrackerDbService) -> TrackerContext -> guardianangel.db3 (SQLite)
 
 Return path:
 The database commits -> the call returns up the same path -> the cache service updates its collection -> the UI refreshes through bindings.
@@ -223,12 +223,12 @@ Source code is grouped by layer, not by feature. Namespaces follow folders.
 
 - `Core/` holds domain models, cache services, interfaces, the persistence boundary (`TrackerContext`, `EfTrackerDbService`), device storage outside the database (`Core/Storage`: `SecureApiKeyStore`, the user's key in secure storage; `PreferencesCubPersonalityStore`, Cub's style and reply length in Preferences), collections and exceptions.
 - `UI/` holds pages, controls, UI-only services (`ToastService`, `AlertService`, `PaletteService`) and value converters.
-- `Remote/` holds off-device implementations only: clients for external services, their DTOs and mapping (namespace `BabyBuddyHelper.Remote`). Their contracts stay in `Core/Interfaces`. Only `MauiProgram` references `Remote/`, for DI registration.
-- Namespaces match folders (e.g. `BabyBuddyHelper.Core.Services.Cub`, `BabyBuddyHelper.UI.Pages`).
+- `Remote/` holds off-device implementations only: clients for external services, their DTOs and mapping (namespace `GuardianAngel.Remote`). Their contracts stay in `Core/Interfaces`. Only `MauiProgram` references `Remote/`, for DI registration.
+- Namespaces match folders (e.g. `GuardianAngel.Core.Services.Cub`, `GuardianAngel.UI.Pages`).
 - Inside `Core/Interfaces`, `Core/Models` and `Core/Services`, files sit in feature subfolders (`Baby`, `TaskList`, `Vaccine`, `Cub`); cross-feature files stay at the layer root.
 - `App`, `AppShell`, `MauiProgram`, `Platforms/`, `Properties/` and `Resources/` stay at the root, following MAUI conventions.
 - `test/` holds the automated tests, outside the app project (ADR-018).
-- `tools/` holds dev-only tooling that never ships and the app does not compile: `BabyBuddyHelper.DesignTime` (the `dotnet ef` host, ADR-002) and `cub/` (Cub's animation generator and preview).
+- `tools/` holds dev-only tooling that never ships and the app does not compile: `GuardianAngel.DesignTime` (the `dotnet ef` host, ADR-002) and `cub/` (Cub's animation generator and preview).
 
 Reason:
 - The flat root folders were slowing navigation, and Phase 4 adds several new models, services and pages.
@@ -279,12 +279,12 @@ Status: Accepted, current.
 Core is covered by automated unit tests. The tests compile the Core/ source files directly and run against a real SQLite database held in memory.
 
 Rules:
-- Tests live in `test/BabyBuddyHelper.Tests` (xUnit, plain `net10.0`). The project links `Core/**/*.cs`; it does not reference the app project.
+- Tests live in `test/GuardianAngel.Tests` (xUnit, plain `net10.0`). The project links `Core/**/*.cs`; it does not reference the app project.
 - Tests go through the cache services (`TaskListService`, `BabyProfileService`, `VaccineService`) on top of the real `EfTrackerDbService`, the same path the pages use (ADR-014). The persistence boundary is not mocked.
-- Each test owns its database. Tests do not depend on each other or on run order, and never touch `babybuddy.db3`.
+- Each test owns its database. Tests do not depend on each other or on run order, and never touch `guardianangel.db3`.
 - A stored-data test checks the cache and then checks again after a simulated restart.
 - Core code that needs a MAUI API is left out of the test project and named there (today: `SecureApiKeyStore` and `PreferencesCubPersonalityStore`).
-- The design-time project (`tools/BabyBuddyHelper.DesignTime`, ADR-002) links Core the same way and repeats that list. Keep the two lists in step: CI never builds the design-time project, so a miss shows up only at the next `dotnet ef`.
+- The design-time project (`tools/GuardianAngel.DesignTime`, ADR-002) links Core the same way and repeats that list. Keep the two lists in step: CI never builds the design-time project, so a miss shows up only at the next `dotnet ef`.
 - A change to Core/ behaviour comes with tests, and a bug fix in Core/ comes with a test that reproduces the bug. An exception is stated in the PR.
 - `Remote/` is covered the same way (#96): its sources are linked, and the network is replaced by a fake. No automated test calls a real provider or uses a real key (ADR-010). `UI/` is not covered.
 - CI runs the tests in Debug and in Release on every pull request ("xUnit Test Validation").

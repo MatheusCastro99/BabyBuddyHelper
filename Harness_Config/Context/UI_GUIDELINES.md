@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This document defines the user interface and experience guardrails for BabyBuddyHelper.
+This document defines the user interface and experience guardrails for GuardianAngel.
 
 Its purpose is to keep the product aligned with the project vision: 
 
@@ -14,7 +14,7 @@ These guidelines apply to all screens, components, flows, and future redesigns a
 
 ## Product Identity
 
-BabyBuddyHelper is not a generic productivity tool, enterprise dashboard, or clinical application.
+GuardianAngel is not a generic productivity tool, enterprise dashboard, or clinical application.
 
 It should feel like a Parenting Companion.
 
@@ -143,7 +143,7 @@ The app has two palettes in place of a light / dark mode, and both follow these 
 - Girl: soft pink, rose and plum, with rose standing in for red
 - Success stays green in both palettes
 - Buttons fill with the firmer `PrimaryDark` so white button text reaches 4.5:1 contrast; the soft primary stays elsewhere
-- Typed text uses `BabyBuddyText`; placeholders, secondary text and unselected tabs use `BabyBuddyMuted`. Both are set per palette to keep text at 4.5:1 contrast. A disabled state may stay grey
+- Typed text uses `GuardianAngelText`; placeholders, secondary text and unselected tabs use `GuardianAngelMuted`. Both are set per palette to keep text at 4.5:1 contrast. A disabled state may stay grey
 - On Android the native date and time dialogs, the focused entry underline and cursor, and the buttons of the native alert, action-sheet (the baby filter and select sheets) and picker (Chat's baby picker) dialogs take the palette's `PrimaryDark` as their accent, through a theme overlay per palette (`Platforms/Android/Resources/values/styles.xml`), and follow a switch; one already on screen keeps its color until its page is rebuilt (a modal when it is reopened, a tab page when the app restarts). They stay native, with the system font and shape
 
 Avoid:
@@ -255,7 +255,7 @@ Calendar views should prioritize readability and schedule awareness without beco
 
 The baby filter sits on the title row, to the right of the left-aligned title, so the time grid keeps its height on a short phone. On Android one tap on an appointment opens its editor; double tap works everywhere and, on an empty slot, adds a care moment.
 
-The scheduler's own arrows and Today button are hidden (35x32 dp, under the 48 dp minimum); the header template holds our own Previous week, Today and Next week buttons, each at least 48x48 dp with a screen-reader name, in `PrimaryDark` on the `BabyBuddySurface` header with the date text in `BabyBuddyText`. The today circle and the selected cell's border are `PrimaryDark`, the circle with a white numeral; appointments are a `BabyBuddyAccent` block with a `BabyBuddyText` label. Today goes to the current week at the current time. The page applies these colours each time it appears and, while it is shown, on a palette switch (on Windows the switch sits on the tab row, beside the Calendar).
+The scheduler's own arrows and Today button are hidden (35x32 dp, under the 48 dp minimum); the header template holds our own Previous week, Today and Next week buttons, each at least 48x48 dp with a screen-reader name, in `PrimaryDark` on the `GuardianAngelSurface` header with the date text in `GuardianAngelText`. The today circle and the selected cell's border are `PrimaryDark`, the circle with a white numeral; appointments are a `GuardianAngelAccent` block with a `GuardianAngelText` label. Today goes to the current week at the current time. The page applies these colours each time it appears and, while it is shown, on a palette switch (on Windows the switch sits on the tab row, beside the Calendar).
 
 ---
 
@@ -293,11 +293,11 @@ Should answer:
 
 With no key saved, the page shows a gentle setup state, never an error. The chat looks like the rest of the app (cards, Cub, warm copy), not an AI console.
 
-Cub's card reads "Cub – is talking about: [picker]" over its tagline, "Here for everyday tips and a kind word." The picker offers "General advice" (the default) or one baby by name, and its screen-reader hint is "Which baby Cub can know about" (a Hint, never a Description, on a picker). It sits in the same field box as the pickers on AddBabyPage (BabyBuddySurfaceAlt fill, BabyBuddyBorder stroke, RoundRectangle 12, at least 48 high) with its text in BabyBuddyText. When that first line doesn't fit (a phone), the box moves onto its own line under it, and a name longer than the line is cut short inside the box instead of running past the card. With large text, when the picker box alone is wider than the space beside Cub and the gear, the whole line moves under them across the card. The page scrolls when the card, the message box and the disclaimer together are taller than the screen. Without a key there is nothing to pick, so the first line is just "Cub". The parent's messages are on the right (BabyBuddySecondary, RoundRectangle 18,18,18,6) and Cub's replies on the left (BabyBuddySurface, RoundRectangle 18,18,6,18), both in PrimaryDarkText, with 16 of space between messages; screen readers hear "You said: …" and "Cub said: …". While a reply is on its way, "Cub is thinking…" shows on the left and Send waits.
+Cub's card reads "Cub – is talking about: [picker]" over its tagline, "Here for everyday tips and a kind word." The picker offers "General advice" (the default) or one baby by name, and its screen-reader hint is "Which baby Cub can know about" (a Hint, never a Description, on a picker). It sits in the same field box as the pickers on AddBabyPage (GuardianAngelSurfaceAlt fill, GuardianAngelBorder stroke, RoundRectangle 12, at least 48 high) with its text in GuardianAngelText. When that first line doesn't fit (a phone), the box moves onto its own line under it, and a name longer than the line is cut short inside the box instead of running past the card. With large text, when the picker box alone is wider than the space beside Cub and the gear, the whole line moves under them across the card. The page scrolls when the card, the message box and the disclaimer together are taller than the screen. Without a key there is nothing to pick, so the first line is just "Cub". The parent's messages are on the right (GuardianAngelSecondary, RoundRectangle 18,18,18,6) and Cub's replies on the left (GuardianAngelSurface, RoundRectangle 18,18,6,18), both in PrimaryDarkText, with 16 of space between messages; screen readers hear "You said: …" and "Cub said: …". While a reply is on its way, "Cub is thinking…" shows on the left and Send waits.
 
 When Cub can't answer, one neutral line takes the thinking line's place: "Cub couldn't answer just now. Check your connection and key, then try again." It is not an alert and not in Cub's voice (ADR-013), and the rest of the app keeps working. When every reply Cub wrote failed the checks (ADR-020), the same kind of line says "Cub couldn't find a good answer to that. Try asking another way."
 
-Settings live behind the gear in a small popup. A saved key is never shown again: only a "Key safely stored" line remains. A mistyped key gets a calm inline hint, not an alert. Replace and Remove ask first. Under the key, "Conversation style" (Supportive, Neutral, Direct) and "Reply length" (Short, Balanced, Detailed) are radio buttons, saved the moment one is picked; they wrap on a narrow phone. The circles are drawn in the palette (a PrimaryDark dot and ring when picked, a BabyBuddyMuted ring when not), so the dot, not only the color, shows the choice.
+Settings live behind the gear in a small popup. A saved key is never shown again: only a "Key safely stored" line remains. A mistyped key gets a calm inline hint, not an alert. Replace and Remove ask first. Under the key, "Conversation style" (Supportive, Neutral, Direct) and "Reply length" (Short, Balanced, Detailed) are radio buttons, saved the moment one is picked; they wrap on a narrow phone. The circles are drawn in the palette (a PrimaryDark dot and ring when picked, a GuardianAngelMuted ring when not), so the dot, not only the color, shows the choice.
 
 Every key save, a replace included, first shows a neutral confirm, "Before Cub can chat", that lists what goes to Anthropic: the messages in the chat and, if a baby is picked, their name, age, height, weight and vaccines. It also says feeds and sleeps are never sent, that Anthropic bills the key for each message (Cub's reply and a quick check of it), and that the chat isn't kept. "Save key" stores the key; "Not now" stores nothing and leaves the popup as it was. Like the failure line, it is in the app's voice, not Cub's (ADR-013).
 
@@ -478,7 +478,7 @@ What the app does today:
 - Page titles are headings (Level1) and section titles Level2; a label that only borrows the look sets HeadingLevel to None.
 - Cub, the tile emoji and the palette symbols are decorative and out of the accessibility tree.
 - Every toast is announced to the screen reader through ToastService.
-- Text contrast is 4.5:1 in both palettes: typed text uses `BabyBuddyText`; placeholders, secondary text and the unselected tab labels use `BabyBuddyMuted`. A disabled control may stay grey.
+- Text contrast is 4.5:1 in both palettes: typed text uses `GuardianAngelText`; placeholders, secondary text and the unselected tab labels use `GuardianAngelMuted`. A disabled control may stay grey.
 
 ---
 

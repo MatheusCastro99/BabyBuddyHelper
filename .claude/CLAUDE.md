@@ -1,12 +1,12 @@
-# BabyBuddyHelper
+# GuardianAngel
 
 A cross-platform parenting companion built with .NET MAUI: it helps parents and caregivers organize baby-care tasks, appointments, baby profiles and vaccines, with a friendly companion, Cub. It is a functional prototype in active development, offline-first.
 
 ## Repository facts
 
 - Stack: .NET MAUI on .NET 10, C# 14. Targets Android, iOS, Mac Catalyst and Windows (`net10.0-windows10.0.19041.0`). EF Core on SQLite. xUnit tests on Microsoft.Testing.Platform
-- Solution: `BabyBuddyHelper.slnx`; the app project `BabyBuddyHelper.csproj` sits at the repo root
-- GitHub: MatheusCastro99/BabyBuddyHelper (public). Default branch: `main`
+- Solution: `GuardianAngel.slnx`; the app project `GuardianAngel.csproj` sits at the repo root
+- GitHub: MatheusCastro99/GuardianAngel (public). Default branch: `main`
 - Project config for the harness: `.claude/harness.json` (checks, docs, CI checks)
 
 ## Where things are
@@ -16,8 +16,8 @@ Docs are read when the work needs them, never all up front.
 - `Core/` — models, services, interfaces, persistence, storage, collections, exceptions
 - `UI/` — pages, controls, UI services, converters
 - `Resources/Styles/` — palettes, shared colors and named styles
-- `test/BabyBuddyHelper.Tests/` — the xUnit project; it compiles `Core/` source files directly
-- `Harness_Config/Context/DECISIONS.md` — the ADR log; read the ADRs a change touches
+- `test/GuardianAngel.Tests/` — the xUnit project; it compiles `Core/` source files directly
+- `Harness_Config/Context/ARCHITECTURE_DECISION_RECORD.md` — the Architecture Decision Record; read the ADRs a change touches
 - `Harness_Config/Context/ARCHITECTURE_DESIGN.md` — layers, data flow, persistence
 - `Harness_Config/Context/UI_GUIDELINES.md` — the UI authority (essentials in `.claude/rules/ui.md`)
 - `Harness_Config/Context/ROADMAP.md` — phases and what comes next
@@ -28,8 +28,8 @@ Docs are read when the work needs them, never all up front.
 
 Run project checks through the runner, never by hand: `node .claude/scripts/check.cjs <fast|full|id>`. It keeps the real exit code and trims the output. Check IDs are in `.claude/harness.json`.
 
-- Build the Windows app (optional; CI's `windows-build` and `android-build` checks are the gate): `dotnet build BabyBuddyHelper.csproj -f net10.0-windows10.0.19041.0`. With a target framework, always name the project.
-- Schema change: add a migration through `tools/BabyBuddyHelper.DesignTime`; the steps are in `ARCHITECTURE_DESIGN.md` › Schema changes (ADR-002).
+- Build the Windows app (optional; CI's `windows-build` and `android-build` checks are the gate): `dotnet build GuardianAngel.csproj -f net10.0-windows10.0.19041.0`. With a target framework, always name the project.
+- Schema change: add a migration through `tools/GuardianAngel.DesignTime`; the steps are in `ARCHITECTURE_DESIGN.md` › Schema changes (ADR-002).
 
 Scripting runtime: Node only; no Python. Script with it; don't reach for another first.
 
@@ -61,13 +61,13 @@ When the forked build's reply has a `MAIN SESSION:` line, do what it says before
 - Preserve .NET MAUI idioms; do not recommend Xamarin.Forms.
 - Keep C# 14 and .NET 10 compatibility.
 - `TaskListService` is the single source of truth for tasks and appointments; `BabyProfileService` for baby profiles (ADR-001).
-- Follow the ADRs in `DECISIONS.md`, especially ADR-007: id-based CRUD. Do not change the GUID migration.
+- Follow the ADRs in `ARCHITECTURE_DECISION_RECORD.md`, especially ADR-007: id-based CRUD. Do not change the GUID migration.
 - Prefer small, safe changes. Avoid big architectural rewrites unless explicitly requested.
 - Avoid introducing CQRS, MediatR, the Repository pattern, or heavy MVVM, unless the owner explicitly requests an MVVM migration.
 - Fix build warnings where possible.
 - A change to `Core/` behaviour comes with tests, and a bug fix in `Core/` comes with a test that reproduces the bug; state any exception in the PR (ADR-018).
 - Place new files by layer: `Core/` (models, services, interfaces, persistence, storage, collections, exceptions), `UI/` (pages, controls, UI services, converters) or `Remote/` (off-device implementations only: clients for external services, their DTOs and mapping). Contracts stay in `Core/Interfaces`, and only `MauiProgram` references `Remote/`. Inside `Core/Interfaces`, `Core/Models` and `Core/Services`, files go in their feature subfolder; cross-feature files stay at the layer root (ADR-015). Namespaces follow folders.
-- Place tests in `test/BabyBuddyHelper.Tests`: `Services/` (through the cache services, on the in-memory database), `Models/` (model logic), `Remote/` (off-device clients, on a fake network) or `Infrastructure/` (the test host). Inside `Services/` and `Models/`, tests sit in the same feature subfolder as the code they test; cross-feature tests stay at the root (ADR-015).
+- Place tests in `test/GuardianAngel.Tests`: `Services/` (through the cache services, on the in-memory database), `Models/` (model logic), `Remote/` (off-device clients, on a fake network) or `Infrastructure/` (the test host). Inside `Services/` and `Models/`, tests sit in the same feature subfolder as the code they test; cross-feature tests stay at the root (ADR-015).
 
 ## Working agreements
 

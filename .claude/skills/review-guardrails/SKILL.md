@@ -1,6 +1,6 @@
 ---
 name: review-guardrails
-description: BabyBuddyHelper's project-specific review checklist. Covers ADR-backed architecture rules, known regression traps, and a severity scale for findings and tech debt. Use when reviewing a diff or PR, evaluating a refactor or design (e.g. persistence work in #25/#26), or deciding whether tech debt should be fixed now. Preloaded by the red-team agent.
+description: GuardianAngel's project-specific review checklist. Covers ADR-backed architecture rules, known regression traps, and a severity scale for findings and tech debt. Use when reviewing a diff or PR, evaluating a refactor or design (e.g. persistence work in #25/#26), or deciding whether tech debt should be fixed now. Preloaded by the red-team agent.
 ---
 
 # Review Guardrails
@@ -11,7 +11,7 @@ This is the checklist for judging a change against **this project's** rules rath
 
 Read these before judging anything. If a check below disagrees with them, the docs win. Say so in the output so the skill can be fixed.
 
-- `Harness_Config/Context/DECISIONS.md` (ADRs and their current status)
+- `Harness_Config/Context/ARCHITECTURE_DECISION_RECORD.md` (ADRs and their current status)
 - `Harness_Config/Context/ARCHITECTURE_DESIGN.md` (the Platform notes section especially)
 - `Harness_Config/Context/ROADMAP.md` (what phase we're in, and what's intentionally unfinished)
 
@@ -59,12 +59,12 @@ For each check, confirm it with evidence from the code (`file:line`), not from m
 - Mock data goes only through `TaskListService`, only in Debug builds, and only when the list is empty. Check for `#if DEBUG` guards.
 
 ### Schema and migrations (ADR-002)
-- A change to the EF model (the `TrackerContext` configuration, or a mapped property) comes with a generated migration in `Core/Persistence/Migrations` (made through `tools/BabyBuddyHelper.DesignTime`, never hand-written). Flag a diff that changes the model with no new migration; logic that isn't mapped needs none, and `HasPendingModelChanges` (in `MigrationTests`) is the test.
+- A change to the EF model (the `TrackerContext` configuration, or a mapped property) comes with a generated migration in `Core/Persistence/Migrations` (made through `tools/GuardianAngel.DesignTime`, never hand-written). Flag a diff that changes the model with no new migration; logic that isn't mapped needs none, and `HasPendingModelChanges` (in `MigrationTests`) is the test.
 - A merged migration is never edited or deleted: a fix is a new migration. The snapshot and the designer files are generated; a hand edit to them is a violation.
 - Nothing calls `EnsureCreated`, and `Migrate` never runs inside an explicit transaction.
 - `MigrationTests` pass (`HasPendingModelChanges` is false, and rows written at `InitialCreate` survive the upgrade to the latest migration).
 - Neither the app project nor the test project references `Microsoft.EntityFrameworkCore.Design`, and the app project doesn't compile `tools/**`.
-- A Core file left out of the test project because it needs a MAUI API is left out of `tools/BabyBuddyHelper.DesignTime` too (the same list, ADR-018). Flag a diff that changes one list and not the other.
+- A Core file left out of the test project because it needs a MAUI API is left out of `tools/GuardianAngel.DesignTime` too (the same list, ADR-018). Flag a diff that changes one list and not the other.
 
 ### User Feedback (ADR-013)
 - Reinforcing and positive feedback (Saves, completions, updates, deletions) will be done through Toast notifications with Cub interactions.
@@ -85,8 +85,8 @@ For each check, confirm it with evidence from the code (`file:line`), not from m
 
 ## 3. Verification you can do
 
-- Build: `dotnet build BabyBuddyHelper.csproj -f net10.0-windows10.0.19041.0`. Name the project: the solution also holds the test project, which has no Windows target. Report new warnings, not just errors.
-- Tests: `dotnet test --project test/BabyBuddyHelper.Tests/BabyBuddyHelper.Tests.csproj`. The test project (`test/BabyBuddyHelper.Tests`, ADR-018) runs the cache services on a SQLite in-memory database and covers create/read/update/delete by id for tasks, babies and vaccination records, colliding data, task/appointment conversion, baby removal, date flags and measurement dates, sorting and filtering. A change to Core/ behaviour comes with tests, and a Core/ bug fix comes with a test that reproduces it: flag a change that has none and states no exception.
+- Build: `dotnet build GuardianAngel.csproj -f net10.0-windows10.0.19041.0`. Name the project: the solution also holds the test project, which has no Windows target. Report new warnings, not just errors.
+- Tests: `dotnet test --project test/GuardianAngel.Tests/GuardianAngel.Tests.csproj`. The test project (`test/GuardianAngel.Tests`, ADR-018) runs the cache services on a SQLite in-memory database and covers create/read/update/delete by id for tasks, babies and vaccination records, colliding data, task/appointment conversion, baby removal, date flags and measurement dates, sorting and filtering. A change to Core/ behaviour comes with tests, and a Core/ bug fix comes with a test that reproduces it: flag a change that has none and states no exception.
 - GUI behavior can't be driven from here, and `UI/` has no automated tests. The owner runs a full manual create/read/update/delete pass on every entity, so don't list ordinary CRUD paths as "needs testing". List only what the tests and that pass would miss: culture or locale-dependent parsing and week boundaries, unusual window sizes, and ordering or race conditions around async saves.
 
 ## 4. Severity scale (findings and tech debt)

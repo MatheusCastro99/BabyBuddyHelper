@@ -1,7 +1,7 @@
-# Product Requirements Document: BabyBuddyHelper
+# Product Requirements Document: GuardianAngel
 
 ## Purpose
-BabyBuddyHelper is an offline-first parenting companion that helps parents and caregivers manage and track essential baby care activities and preparation tasks. The app organizes tasks by priority and completion status, schedules appointments on an integrated calendar, keeps a profile for each baby (tasks and appointments can be linked to one) with a built-in, read-only US CDC vaccine list, a disclaimer, per-baby vaccination records, and each vaccine's status, and offers a home dashboard with a countdown timer to the expected due date. A companion character and gentle toast feedback keep the experience warm and encouraging, and a boy / girl palette lets the family choose the app's look. An optional chat lets caregivers ask the companion, Cub, for tips and basic questions through Claude, on their own API key; it is the app's only off-device call. Data is stored locally on the device (SQLite).
+GuardianAngel is an offline-first parenting companion that helps parents and caregivers manage and track essential baby care activities and preparation tasks. The app organizes tasks by priority and completion status, schedules appointments on an integrated calendar, keeps a profile for each baby (tasks and appointments can be linked to one) with a built-in, read-only US CDC vaccine list, a disclaimer, per-baby vaccination records, and each vaccine's status, and offers a home dashboard with a countdown timer to the expected due date. A companion character and gentle toast feedback keep the experience warm and encouraging, and a boy / girl palette lets the family choose the app's look. An optional chat lets caregivers ask the companion, Cub, for tips and basic questions through Claude, on their own API key; it is the app's only off-device call. Data is stored locally on the device (SQLite).
 
 ## Technical Specifications
 - **Language**: C#
@@ -63,7 +63,7 @@ VaccinationRecordModel (one baby's progress on one catalog vaccine, stored in th
 
 ## Solution Structure
 ```
-BabyBuddyHelper/
+GuardianAngel/
 ├── Core/
 │   ├── Models/
 │   │   ├── Baby/
@@ -157,14 +157,14 @@ BabyBuddyHelper/
 ├── Platforms/ - Platform-specific implementations
 ├── Properties/ - Launch settings
 ├── test/
-│   └── BabyBuddyHelper.Tests/ - xUnit tests for Core/ and Remote/ (a separate project that links their sources; the network is a fake)
+│   └── GuardianAngel.Tests/ - xUnit tests for Core/ and Remote/ (a separate project that links their sources; the network is a fake)
 ├── tools/ - Dev-only tooling, never shipped
-│   ├── BabyBuddyHelper.DesignTime/ - Host for `dotnet ef`: generates the migrations in Core/Persistence/Migrations
+│   ├── GuardianAngel.DesignTime/ - Host for `dotnet ef`: generates the migrations in Core/Persistence/Migrations
 │   └── cub/ - Cub's animation generator and preview
 ├── App.xaml(.cs) - Application entry and startup data loading
 ├── AppShell.xaml(.cs) - Tab navigation (Home, Checklist, Calendar)
 ├── MauiProgram.cs - Application configuration and dependency injection
-└── BabyBuddyHelper.csproj - Project file and build configuration
+└── GuardianAngel.csproj - Project file and build configuration
 ```
 
 ## External Resources

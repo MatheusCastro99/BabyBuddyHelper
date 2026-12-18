@@ -29,12 +29,12 @@
   - Controls/
   - Services/
   - Converters/
-- test/BabyBuddyHelper.Tests/
+- test/GuardianAngel.Tests/
   - Infrastructure/
   - Services/
   - Models/
   - Remote/
-- tools/BabyBuddyHelper.DesignTime/
+- tools/GuardianAngel.DesignTime/
 
 ## Current key files:
 
@@ -153,7 +153,7 @@ Resources/Raw/
 
 - cub.json (Cub's Lottie animations)
 
-tools/BabyBuddyHelper.DesignTime/ (a plain `net10.0` project that only `dotnet ef` uses; it compiles the `Core/` sources the way the test project does and holds `TrackerContextDesignTimeFactory` and the `Microsoft.EntityFrameworkCore.Design` package; the app's csproj excludes `tools/**`, and nothing references this project)
+tools/GuardianAngel.DesignTime/ (a plain `net10.0` project that only `dotnet ef` uses; it compiles the `Core/` sources the way the test project does and holds `TrackerContextDesignTimeFactory` and the `Microsoft.EntityFrameworkCore.Design` package; the app's csproj excludes `tools/**`, and nothing references this project)
 
 - TrackerContextDesignTimeFactory.cs
 
@@ -173,7 +173,7 @@ UI/Converters/
 - IsAppointmentModelConverter.cs
 - VaccineTagConverter.cs
 
-test/BabyBuddyHelper.Tests/ (a separate plain `net10.0` xUnit project; it links the `Core/` and `Remote/` sources instead of referencing the app, leaving out `SecureApiKeyStore.cs` and `PreferencesCubPersonalityStore.cs`, which need MAUI; ADR-018)
+test/GuardianAngel.Tests/ (a separate plain `net10.0` xUnit project; it links the `Core/` and `Remote/` sources instead of referencing the app, leaving out `SecureApiKeyStore.cs` and `PreferencesCubPersonalityStore.cs`, which need MAUI; ADR-018)
 
 - Infrastructure/: TestDatabase.cs, TestServices.cs, DatabaseTest.cs, TestData.cs, TestHostTests.cs, FakeAnthropicHandler.cs, FakeApiKeyStore.cs, FakeCubChatClient.cs
 - Services/ (through the cache services; feature subfolders mirror `Core/Services`):
@@ -205,8 +205,8 @@ Details that the code doesn't explain on its own. Moved from the retired `AI_CON
 A change to the EF model (the `TrackerContext` configuration, or a mapped property) comes with a migration, generated, never written by hand. Logic that isn't mapped needs none: `HasPendingModelChanges` (in `MigrationTests`) is the test. From the repo root:
 
 1. `dotnet tool restore` (once; the manifest in `.config/dotnet-tools.json` pins `dotnet-ef`).
-2. `dotnet ef migrations add <Name> --project tools/BabyBuddyHelper.DesignTime --startup-project tools/BabyBuddyHelper.DesignTime --output-dir ../../Core/Persistence/Migrations --namespace BabyBuddyHelper.Core.Persistence.Migrations`. Both project options are needed: the tool otherwise takes the app project, which it can't run against.
-3. EF writes the migration files into `Core/Persistence/Migrations`, but it writes the updated `TrackerContextModelSnapshot.cs` under `tools/BabyBuddyHelper.DesignTime/BabyBuddyHelper/Core/Persistence/Migrations` (it only looks for the snapshot inside the project's own folder). Move that file over `Core/Persistence/Migrations/TrackerContextModelSnapshot.cs` and delete the stray `tools/BabyBuddyHelper.DesignTime/BabyBuddyHelper` folder. Left there, the stray file is compiled into the design-time project next to the real one and the build fails on duplicate types.
+2. `dotnet ef migrations add <Name> --project tools/GuardianAngel.DesignTime --startup-project tools/GuardianAngel.DesignTime --output-dir ../../Core/Persistence/Migrations --namespace GuardianAngel.Core.Persistence.Migrations`. Both project options are needed: the tool otherwise takes the app project, which it can't run against.
+3. EF writes the migration files into `Core/Persistence/Migrations`, but it writes the updated `TrackerContextModelSnapshot.cs` under `tools/GuardianAngel.DesignTime/GuardianAngel/Core/Persistence/Migrations` (it only looks for the snapshot inside the project's own folder). Move that file over `Core/Persistence/Migrations/TrackerContextModelSnapshot.cs` and delete the stray `tools/GuardianAngel.DesignTime/GuardianAngel` folder. Left there, the stray file is compiled into the design-time project next to the real one and the build fails on duplicate types.
 4. `node .claude/scripts/check.cjs fast`. `MigrationTests` fail when the snapshot and the model disagree, and when rows written at `InitialCreate` don't survive the upgrade.
 
 Never edit or delete a migration that is merged: add a new one. `dotnet ef migrations list` (same two project options) shows what the snapshot knows.
@@ -250,5 +250,5 @@ Never edit or delete a migration that is merged: add a new one. `dotnet ef migra
 ### Theme
 
 - The app is pinned to the light theme (`App.xaml.cs`, through `UserAppTheme`); the boy and girl palettes take the place of a dark mode (UI_GUIDELINES.md).
-- `PaletteService` applies the palette and saves the choice in Preferences (a device UI setting, not database data). On Android it also paints the status bar in the palette's `BabyBuddyBackground` with dark icons (CommunityToolkit `StatusBar`), at window creation and after each switch, and gives each modal's own dialog window the same color and icons when it opens. It also layers the palette's theme overlay (`Platforms/Android/Resources/values/styles.xml`) over the activity's theme, from `MainActivity` each time a theme is applied and after each switch, so the native dialogs, pickers and entry underline take the palette's `PrimaryDark`.
+- `PaletteService` applies the palette and saves the choice in Preferences (a device UI setting, not database data). On Android it also paints the status bar in the palette's `GuardianAngelBackground` with dark icons (CommunityToolkit `StatusBar`), at window creation and after each switch, and gives each modal's own dialog window the same color and icons when it opens. It also layers the palette's theme overlay (`Platforms/Android/Resources/values/styles.xml`) over the activity's theme, from `MainActivity` each time a theme is applied and after each switch, so the native dialogs, pickers and entry underline take the palette's `PrimaryDark`.
 - The Windows title bar uses the nav bar colors through a MAUI `TitleBar`.
