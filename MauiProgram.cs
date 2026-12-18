@@ -1,15 +1,15 @@
-﻿using BabyBuddyHelper.Core.Interfaces.Baby;
-using BabyBuddyHelper.Core.Interfaces.Cub;
-using BabyBuddyHelper.Core.Interfaces.TaskList;
-using BabyBuddyHelper.Core.Interfaces.Vaccine;
-using BabyBuddyHelper.Core.Interfaces;
-using BabyBuddyHelper.Core.Persistence;
-using BabyBuddyHelper.Core.Services.Baby;
-using BabyBuddyHelper.Core.Services.Cub;
-using BabyBuddyHelper.Core.Services.TaskList;
-using BabyBuddyHelper.Core.Services.Vaccine;
-using BabyBuddyHelper.Core.Storage;
-using BabyBuddyHelper.Remote;
+﻿using GuardianAngel.Core.Interfaces.Baby;
+using GuardianAngel.Core.Interfaces.Cub;
+using GuardianAngel.Core.Interfaces.TaskList;
+using GuardianAngel.Core.Interfaces.Vaccine;
+using GuardianAngel.Core.Interfaces;
+using GuardianAngel.Core.Persistence;
+using GuardianAngel.Core.Services.Baby;
+using GuardianAngel.Core.Services.Cub;
+using GuardianAngel.Core.Services.TaskList;
+using GuardianAngel.Core.Services.Vaccine;
+using GuardianAngel.Core.Storage;
+using GuardianAngel.Remote;
 using CommunityToolkit.Maui;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
@@ -17,7 +17,7 @@ using SkiaSharp.Views.Maui.Controls.Hosting;
 using Syncfusion.Maui.Core.Hosting;
 using System.Diagnostics;
 
-namespace BabyBuddyHelper
+namespace GuardianAngel
 {
     public static class MauiProgram
     {

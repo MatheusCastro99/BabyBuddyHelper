@@ -1,6 +1,6 @@
 using SkiaSharp.Extended.UI.Controls;
 
-namespace BabyBuddyHelper.UI.Controls
+namespace GuardianAngel.UI.Controls
 {
     public enum CubAnimation
     {

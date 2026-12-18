@@ -1,7 +1,7 @@
-using BabyBuddyHelper.Core.Interfaces.TaskList;
-using BabyBuddyHelper.Core.Models.TaskList;
+using GuardianAngel.Core.Interfaces.TaskList;
+using GuardianAngel.Core.Models.TaskList;
 
-namespace BabyBuddyHelper.Core.Services
+namespace GuardianAngel.Core.Services
 {
     //Seeds mock tasks for development. Debug builds only, and only when the loaded cache has no tasks, so relaunching
     //never duplicates them. Writes go through ITaskListService (ADR-001), exercising the full cache -> database path.

@@ -1,8 +1,8 @@
 using System.Diagnostics;
-using BabyBuddyHelper.Core.Interfaces.Cub;
-using BabyBuddyHelper.Core.Models.Cub;
+using GuardianAngel.Core.Interfaces.Cub;
+using GuardianAngel.Core.Models.Cub;
 
-namespace BabyBuddyHelper.Core.Services.Cub
+namespace GuardianAngel.Core.Services.Cub
 {
     //The sanity layer between Claude and the parent (#97, ADR-020). A reply is shown only after it passes the code checks
     //and the grader answers PASS; a reply that fails gets exactly one retry, with a fixed note for the reason.

@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             xmlns:local="clr-namespace:BabyBuddyHelper.UI.Pages"
-             xmlns:converters="clr-namespace:BabyBuddyHelper.UI.Converters"
-             xmlns:controls="clr-namespace:BabyBuddyHelper.UI.Controls"
+             xmlns:local="clr-namespace:GuardianAngel.UI.Pages"
+             xmlns:converters="clr-namespace:GuardianAngel.UI.Converters"
+             xmlns:controls="clr-namespace:GuardianAngel.UI.Controls"
              xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
-             x:Class="BabyBuddyHelper.UI.Pages.ChecklistPage"
+             x:Class="GuardianAngel.UI.Pages.ChecklistPage"
              x:Name="ChecklistRoot"
              Title="Checklist"
              BackgroundColor="{DynamicResource BabyBuddyBackground}">

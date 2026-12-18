@@ -1,6 +1,6 @@
-using BabyBuddyHelper.Core.Models.Cub;
+using GuardianAngel.Core.Models.Cub;
 
-namespace BabyBuddyHelper.Core.Interfaces.Cub
+namespace GuardianAngel.Core.Interfaces.Cub
 {
     public interface ICubChatClient //The off-device path for Cub's chat replies (ADR-017). Core talks to this; the implementation lives in Remote/
     {

@@ -1,7 +1,7 @@
-﻿using BabyBuddyHelper.Core.Models.TaskList;
+﻿using GuardianAngel.Core.Models.TaskList;
 using System.Globalization;
 
-namespace BabyBuddyHelper.UI.Converters
+namespace GuardianAngel.UI.Converters
 {
     internal class IsAppointmentModelConverter : IValueConverter
     {

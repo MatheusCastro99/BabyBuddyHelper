@@ -1,6 +1,6 @@
-using BabyBuddyHelper.UI.Services;
+using GuardianAngel.UI.Services;
 
-namespace BabyBuddyHelper.UI.Controls
+namespace GuardianAngel.UI.Controls
 {
     /// <summary>
     /// Lightweight companion character (a friendly lion cub) that offers

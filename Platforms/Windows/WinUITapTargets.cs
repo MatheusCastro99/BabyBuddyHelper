@@ -9,7 +9,7 @@ using GridUnitType = Microsoft.UI.Xaml.GridUnitType;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media;
 
-namespace BabyBuddyHelper.WinUI
+namespace GuardianAngel.WinUI
 {
     /// <summary>
     /// Brings every native Switch and CheckBox to a hit area of at least 48x48 DIP on Windows.

@@ -3,7 +3,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 
 #nullable disable
 
-namespace BabyBuddyHelper.Core.Persistence.Migrations
+namespace GuardianAngel.Core.Persistence.Migrations
 {
     /// <inheritdoc />
     public partial class InitialCreate : Migration

@@ -1,4 +1,4 @@
-﻿namespace BabyBuddyHelper
+﻿namespace GuardianAngel
 {
     public partial class AppShell : Shell
     {

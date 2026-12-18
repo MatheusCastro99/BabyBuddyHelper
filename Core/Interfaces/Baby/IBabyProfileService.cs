@@ -1,7 +1,7 @@
-using BabyBuddyHelper.Core.Models.Baby;
+using GuardianAngel.Core.Models.Baby;
 using System.Collections.ObjectModel;
 
-namespace BabyBuddyHelper.Core.Interfaces.Baby
+namespace GuardianAngel.Core.Interfaces.Baby
 {
     public interface IBabyProfileService
     {

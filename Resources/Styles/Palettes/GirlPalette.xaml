@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <ResourceDictionary xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
                     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-                    x:Class="BabyBuddyHelper.Resources.Styles.Palettes.GirlPalette">
+                    x:Class="GuardianAngel.Resources.Styles.Palettes.GirlPalette">
 
     <!--The girl palette: soft pinks, rose and plum. Rose stands in for red, which the UI guidelines keep out of primary colors (#93).
         Both palettes define the same keys, and XAML reads them through DynamicResource so a swap reaches loaded pages.

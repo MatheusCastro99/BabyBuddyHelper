@@ -1,7 +1,7 @@
-using BabyBuddyHelper.Core.Interfaces.Cub;
-using BabyBuddyHelper.Core.Models.Cub;
+using GuardianAngel.Core.Interfaces.Cub;
+using GuardianAngel.Core.Models.Cub;
 
-namespace BabyBuddyHelper.Core.Storage
+namespace GuardianAngel.Core.Storage
 {
     //Keeps the parent's choice of Cub's style and reply length in Preferences, saved by name (#97).
     //It is a device setting, like the palette, so it needs no migration. CubPersonality.FromSaved handles the fallback.

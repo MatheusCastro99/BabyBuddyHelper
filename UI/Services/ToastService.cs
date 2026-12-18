@@ -1,4 +1,4 @@
-namespace BabyBuddyHelper.UI.Services
+namespace GuardianAngel.UI.Services
 {
     /// <summary>
     /// Categories of actions that can trigger companion-themed toast feedback.

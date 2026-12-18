@@ -1,6 +1,6 @@
 using System.Globalization;
 
-namespace BabyBuddyHelper.UI.Converters
+namespace GuardianAngel.UI.Converters
 {
     //Resolves a baby's Id into that baby's dashboard vaccine tag ("Due soon: MMR"), so the card keeps binding to BabyModel.
     //Expects values[0] = the baby's Id (Guid) and values[1] = a tag lookup (IReadOnlyDictionary<Guid, string>).

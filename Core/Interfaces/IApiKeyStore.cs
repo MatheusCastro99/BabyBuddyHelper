@@ -1,4 +1,4 @@
-namespace BabyBuddyHelper.Core.Interfaces
+namespace GuardianAngel.Core.Interfaces
 {
     public interface IApiKeyStore //Keeps the user's own AI provider key (Claude only, for now) in the device's secure storage and nowhere else (ADR-010)
     {

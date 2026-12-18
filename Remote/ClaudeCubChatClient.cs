@@ -1,12 +1,12 @@
 using Anthropic;
 using Anthropic.Core;
 using Anthropic.Models.Messages;
-using BabyBuddyHelper.Core.Exceptions;
-using BabyBuddyHelper.Core.Interfaces.Cub;
-using BabyBuddyHelper.Core.Interfaces;
-using BabyBuddyHelper.Core.Models.Cub;
+using GuardianAngel.Core.Exceptions;
+using GuardianAngel.Core.Interfaces.Cub;
+using GuardianAngel.Core.Interfaces;
+using GuardianAngel.Core.Models.Cub;
 
-namespace BabyBuddyHelper.Remote
+namespace GuardianAngel.Remote
 {
     //Cub's chat replies from Claude, on the parent's own key (#96, ADR-017). It only maps to and from the SDK:
     //the prompt, the cap, the thinking and the turns come from Core (#97, #155), and the model is fixed. It never writes anything, and it never logs

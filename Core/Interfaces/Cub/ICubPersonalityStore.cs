@@ -1,6 +1,6 @@
-using BabyBuddyHelper.Core.Models.Cub;
+using GuardianAngel.Core.Models.Cub;
 
-namespace BabyBuddyHelper.Core.Interfaces.Cub
+namespace GuardianAngel.Core.Interfaces.Cub
 {
     public interface ICubPersonalityStore //How Cub talks in the chat (#97): a device setting, like the palette, never in the database
     {

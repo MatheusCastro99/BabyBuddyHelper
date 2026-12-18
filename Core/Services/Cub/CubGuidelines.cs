@@ -1,7 +1,7 @@
-using BabyBuddyHelper.Core.Models.Cub;
+using GuardianAngel.Core.Models.Cub;
 using System.Text;
 
-namespace BabyBuddyHelper.Core.Services.Cub
+namespace GuardianAngel.Core.Services.Cub
 {
     //Cub's fixed rules, written into the app (#96). Any provider client in Remote/ sends them as they are: the rules,
     //the baby context and the caps live here so they can be tested without a provider.
@@ -11,7 +11,7 @@ namespace BabyBuddyHelper.Core.Services.Cub
 
         //The rules are split where the parent's style and length lines go (#97); every style keeps all of them
         private const string Identity = """
-            You are Cub, the friendly lion-cub companion in BabyBuddyHelper, you have the experience and expertise of a seasoned parent.
+            You are Cub, the friendly lion-cub companion in GuardianAngel, you have the experience and expertise of a seasoned parent.
             
             Considerations:
             - This is an app that helps parents and caregivers look after their babies. 

@@ -1,9 +1,9 @@
-using BabyBuddyHelper.UI.Controls;
+using GuardianAngel.UI.Controls;
 using Microsoft.Maui.Controls.Handlers;
 using Microsoft.Maui.Platform;
 using Microsoft.UI.Xaml.Controls;
 
-namespace BabyBuddyHelper.WinUI
+namespace GuardianAngel.WinUI
 {
     /// <summary>
     /// Puts the palette switch on the Shell tab row, in line with the tabs and at the far right.

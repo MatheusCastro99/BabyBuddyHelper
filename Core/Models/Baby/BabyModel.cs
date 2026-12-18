@@ -1,4 +1,4 @@
-namespace BabyBuddyHelper.Core.Models.Baby
+namespace GuardianAngel.Core.Models.Baby
 {
     public class BabyModel
     {

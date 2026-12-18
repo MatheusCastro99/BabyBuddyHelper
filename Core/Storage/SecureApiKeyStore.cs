@@ -1,7 +1,7 @@
-using BabyBuddyHelper.Core.Exceptions;
-using BabyBuddyHelper.Core.Interfaces;
+using GuardianAngel.Core.Exceptions;
+using GuardianAngel.Core.Interfaces;
 
-namespace BabyBuddyHelper.Core.Storage
+namespace GuardianAngel.Core.Storage
 {
     //The user's Claude API key, kept in the device's secure storage (ADR-010): the Android Keystore-backed preferences,
     //the iOS Keychain, or a DPAPI-encrypted file on Windows. It never goes to Preferences, the database or a log.

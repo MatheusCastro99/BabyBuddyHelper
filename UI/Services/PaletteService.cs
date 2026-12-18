@@ -1,6 +1,6 @@
-using BabyBuddyHelper.Resources.Styles.Palettes;
+using GuardianAngel.Resources.Styles.Palettes;
 
-namespace BabyBuddyHelper.UI.Services
+namespace GuardianAngel.UI.Services
 {
     /// <summary>
     /// The app's two color palettes. They take the place of a light / dark mode.

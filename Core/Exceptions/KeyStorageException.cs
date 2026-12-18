@@ -1,4 +1,4 @@
-namespace BabyBuddyHelper.Core.Exceptions
+namespace GuardianAngel.Core.Exceptions
 {
     //Thrown by IApiKeyStore when the device's secure storage can't save or remove the user's key.
     //The original platform exception, when there is one, is kept as InnerException. The key itself is never part of the message.

@@ -1,13 +1,13 @@
-using BabyBuddyHelper.Core.Collections;
-using BabyBuddyHelper.Core.Interfaces.Baby;
-using BabyBuddyHelper.Core.Interfaces.Vaccine;
-using BabyBuddyHelper.Core.Interfaces;
-using BabyBuddyHelper.Core.Models.Baby;
-using BabyBuddyHelper.Core.Models.Vaccine;
+using GuardianAngel.Core.Collections;
+using GuardianAngel.Core.Interfaces.Baby;
+using GuardianAngel.Core.Interfaces.Vaccine;
+using GuardianAngel.Core.Interfaces;
+using GuardianAngel.Core.Models.Baby;
+using GuardianAngel.Core.Models.Vaccine;
 using System.Collections.ObjectModel;
 using System.Collections.Specialized;
 
-namespace BabyBuddyHelper.Core.Services.Vaccine
+namespace GuardianAngel.Core.Services.Vaccine
 {
     //In-memory cache of vaccination records. Writes persist through ITrackerDbService first; the collection only changes once the
     //database has committed, so a failed save (DbCommunicationException) leaves it untouched. Entries are found again by Id after the await (ADR-007).

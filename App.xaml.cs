@@ -1,11 +1,11 @@
-using BabyBuddyHelper.Core.Exceptions;
-using BabyBuddyHelper.Core.Interfaces.Baby;
-using BabyBuddyHelper.Core.Interfaces.TaskList;
-using BabyBuddyHelper.Core.Interfaces.Vaccine;
-using BabyBuddyHelper.Core.Services;
-using BabyBuddyHelper.UI.Services;
+using GuardianAngel.Core.Exceptions;
+using GuardianAngel.Core.Interfaces.Baby;
+using GuardianAngel.Core.Interfaces.TaskList;
+using GuardianAngel.Core.Interfaces.Vaccine;
+using GuardianAngel.Core.Services;
+using GuardianAngel.UI.Services;
 
-namespace BabyBuddyHelper
+namespace GuardianAngel
 {
     public partial class App : Application
     {
@@ -33,7 +33,7 @@ namespace BabyBuddyHelper
         {
             //Matches the Shell nav bar so the window's top edge follows the current palette, including after a switch
             //(Windows and Mac Catalyst only)
-            TitleBar titleBar = new() { Title = "BabyBuddyHelper" };
+            TitleBar titleBar = new() { Title = "GuardianAngel" };
             titleBar.SetDynamicResource(TitleBar.BackgroundColorProperty, "BabyBuddyBackground");
             titleBar.SetDynamicResource(TitleBar.ForegroundColorProperty, "BabyBuddyText");
 

@@ -1,9 +1,9 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             xmlns:controls="clr-namespace:BabyBuddyHelper.UI.Controls"
-             xmlns:converters="clr-namespace:BabyBuddyHelper.UI.Converters"
-             x:Class="BabyBuddyHelper.UI.Pages.MainPage"
+             xmlns:controls="clr-namespace:GuardianAngel.UI.Controls"
+             xmlns:converters="clr-namespace:GuardianAngel.UI.Converters"
+             x:Class="GuardianAngel.UI.Pages.MainPage"
              x:Name="HomeRoot"
              Title="Home"
              BackgroundColor="{DynamicResource BabyBuddyBackground}">

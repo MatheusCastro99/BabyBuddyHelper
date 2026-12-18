@@ -1,4 +1,4 @@
-namespace BabyBuddyHelper.Core.Models.Cub
+namespace GuardianAngel.Core.Models.Cub
 {
     public enum ChatSpeaker
     {

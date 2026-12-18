@@ -1,6 +1,6 @@
 ﻿using UIKit;
 
-namespace BabyBuddyHelper.Platforms.MacCatalyst
+namespace GuardianAngel.Platforms.MacCatalyst
 {
     public class Program
     {

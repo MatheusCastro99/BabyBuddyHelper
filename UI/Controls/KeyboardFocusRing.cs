@@ -1,4 +1,4 @@
-namespace BabyBuddyHelper.UI.Controls
+namespace GuardianAngel.UI.Controls
 {
     /// <summary>
     /// Focus indicator for the drawn switches. Their real Switch is invisible and can't show its own focus ring,
