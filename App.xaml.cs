@@ -36,6 +36,8 @@ namespace GuardianAngel
             TitleBar titleBar = new() { Title = "GuardianAngel" };
             titleBar.SetDynamicResource(TitleBar.BackgroundColorProperty, "GuardianAngelBackground");
             titleBar.SetDynamicResource(TitleBar.ForegroundColorProperty, "GuardianAngelText");
+            //The title bar icon: the Windows icon art, 16x16 (Windows only: titlebar_icon.svg is generated into a png)
+            titleBar.Icon = "titlebar_icon.png";
 
             Window window = new(new AppShell()) { TitleBar = titleBar };
             window.Created += OnWindowCreated;
