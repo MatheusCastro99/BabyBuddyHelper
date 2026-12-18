@@ -6,13 +6,14 @@
   xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
   IgnorableNamespaces="uap rescap">
 
+  <!-- MAUI fills the Name (from ApplicationId) and the Version at build time. Publisher and the Store identity name come from the Partner Center reservation (#178). -->
   <Identity Name="maui-package-name-placeholder" Publisher="CN=User Name" Version="0.0.0.0" />
 
   <mp:PhoneIdentity PhoneProductId="002F599F-C8D6-4613-91BE-8F47DBBAF3D0" PhonePublisherId="00000000-0000-0000-0000-000000000000"/>
 
   <Properties>
     <DisplayName>$placeholder$</DisplayName>
-    <PublisherDisplayName>User Name</PublisherDisplayName>
+    <PublisherDisplayName>Matheus Castro</PublisherDisplayName>
     <Logo>$placeholder$.png</Logo>
   </Properties>
 
