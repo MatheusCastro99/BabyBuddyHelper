@@ -4,5 +4,5 @@
     There is no <include> on purpose: adding one would stop everything else, the database included, from being backed up.
     The file name starts with the application id, which isn't expanded in a resource file. Update it if ApplicationId changes-->
 <full-backup-content>
-	<exclude domain="sharedpref" path="com.companyname.BabyBuddyHelper.microsoft.maui.essentials.preferences.xml" />
+	<exclude domain="sharedpref" path="dev.matheuscastro.guardianangel.microsoft.maui.essentials.preferences.xml" />
 </full-backup-content>

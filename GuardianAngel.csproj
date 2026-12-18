@@ -31,14 +31,16 @@
 		<MauiXamlInflator>SourceGen</MauiXamlInflator>
 
 		<!-- Display name -->
-		<ApplicationTitle>BabyBuddyHelper</ApplicationTitle>
+		<ApplicationTitle>GuardianAngel</ApplicationTitle>
 
 		<!-- App Identifier -->
-		<ApplicationId>com.companyname.BabyBuddyHelper</ApplicationId>
+		<ApplicationId>dev.matheuscastro.guardianangel</ApplicationId>
 
-		<!-- Versions -->
-		<ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
-		<ApplicationVersion>1</ApplicationVersion>
+		<!-- Versions: dev defaults. A release takes them from the tag vX.Y.Z (docs/README.md, Versioning) -->
+		<ApplicationDisplayVersion>1.0.0</ApplicationDisplayVersion>
+		<ApplicationVersion>10000</ApplicationVersion>
+		<!-- The Store requires the 4th part of the package version to be 0, and MAUI builds that part from ApplicationVersion (docs/README.md, Versioning) -->
+		<ApplicationVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">0</ApplicationVersion>
 
 		<!-- To develop, package, and publish an app to the Microsoft Store, see: https://aka.ms/MauiTemplateUnpackaged -->
 		<WindowsPackageType>None</WindowsPackageType>
@@ -63,7 +65,6 @@
 
 		<!-- Images -->
 		<MauiImage Include="Resources\Images\*" />
-		<MauiImage Update="Resources\Images\dotnet_bot.png" Resize="True" BaseSize="300,185" />
 		
 		<!-- Custom Fonts -->
 		<MauiFont Include="Resources\Fonts\*" />

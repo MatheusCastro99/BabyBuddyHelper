@@ -3,9 +3,9 @@
     storage file is left out, for cloud backups and for device-to-device transfers. Update the file name if ApplicationId changes-->
 <data-extraction-rules>
 	<cloud-backup>
-		<exclude domain="sharedpref" path="com.companyname.BabyBuddyHelper.microsoft.maui.essentials.preferences.xml" />
+		<exclude domain="sharedpref" path="dev.matheuscastro.guardianangel.microsoft.maui.essentials.preferences.xml" />
 	</cloud-backup>
 	<device-transfer>
-		<exclude domain="sharedpref" path="com.companyname.BabyBuddyHelper.microsoft.maui.essentials.preferences.xml" />
+		<exclude domain="sharedpref" path="dev.matheuscastro.guardianangel.microsoft.maui.essentials.preferences.xml" />
 	</device-transfer>
 </data-extraction-rules>
