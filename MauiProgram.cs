@@ -48,7 +48,7 @@ namespace GuardianAngel
                 .AddSingleton<CubReplyService>()
                 .AddSingleton<ICubPersonalityStore, PreferencesCubPersonalityStore>()
                 .AddDbContextFactory<TrackerContext>(options =>
-                    options.UseSqlite($"Data Source={Path.Combine(FileSystem.AppDataDirectory, "babybuddy.db3")}"));
+                    options.UseSqlite($"Data Source={Path.Combine(FileSystem.AppDataDirectory, "guardianangel.db3")}"));
 
 #if WINDOWS
             WinUI.ShellTabBarFooter.Register();

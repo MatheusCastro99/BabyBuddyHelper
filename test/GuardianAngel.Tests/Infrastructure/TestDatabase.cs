@@ -5,7 +5,7 @@ using Microsoft.EntityFrameworkCore;
 namespace GuardianAngel.Tests.Infrastructure
 {
     //A private SQLite database held in memory, one per test. It exists only while its connection stays open, so nothing is
-    //written to disk and the app's babybuddy.db3 is never touched. Disposing it drops the database.
+    //written to disk and the app's guardianangel.db3 is never touched. Disposing it drops the database.
     public sealed class TestDatabase : IDisposable
     {
         private readonly SqliteConnection _connection;
